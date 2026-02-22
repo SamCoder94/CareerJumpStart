@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track 3 — Data Science & ML</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f8faf8;--s1:#ffffff;--s2:#f0f4f0;--border:#e2e8e2;
+  --text:#0f1a0f;--muted:#6b7a6b;--accent:#16a34a;--accent2:#15803d;
+  --blue:#2563eb;--orange:#ea580c;--purple:#7c3aed;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;}
+
+.hero{padding:70px 40px 50px;max-width:960px;margin:0 auto;border-bottom:2px solid var(--border);}
+.track-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.track-label::before{content:'';width:24px;height:2px;background:var(--accent);}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:16px;color:var(--text);}
+h1 em{font-style:normal;color:var(--accent);}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:580px;margin-bottom:30px;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.stat-val{font-size:1.5rem;font-weight:800;color:var(--accent);}
+.stat-label{font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:1px;}
+
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(248,250,248,0.96);backdrop-filter:blur(12px);border-bottom:2px solid var(--border);padding:0 40px;}
+.nav-inner{max-width:960px;margin:0 auto;display:flex;gap:0;overflow-x:auto;}
+.nav-item{padding:14px 18px;font-size:0.82rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s;text-decoration:none;}
+.nav-item:hover,.nav-item.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+.main{max-width:960px;margin:0 auto;padding:0 40px 80px;}
+.section{padding:50px 0;border-bottom:2px solid var(--border);}
+.section:last-child{border-bottom:none;}
+.section-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:32px;}
+.section-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:2px;margin-top:8px;min-width:40px;}
+.section-title{font-size:1.7rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;}
+.section-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.pill{font-family:'DM Mono',monospace;font-size:10px;padding:4px 10px;border-radius:3px;letter-spacing:1px;border:1px solid;}
+.pill-time{color:var(--accent);border-color:var(--accent);background:rgba(22,163,74,0.08);}
+.pill-level{color:var(--blue);border-color:var(--blue);background:rgba(37,99,235,0.08);}
+
+.concept{background:var(--s1);border:2px solid var(--border);border-radius:8px;padding:24px;margin-bottom:16px;}
+.concept-title{font-size:1rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px;color:var(--text);}
+.concept-body{font-size:0.88rem;color:var(--muted);line-height:1.7;}
+.concept-body strong{color:var(--text);}
+
+.code-block{background:#0f1a0f;border:2px solid #1a2e1a;border-radius:6px;padding:18px 20px;margin:12px 0;overflow-x:auto;font-family:'DM Mono',monospace;font-size:0.78rem;line-height:1.8;color:#86efac;}
+.code-block .comment{color:#1a3b1a;font-style:italic;}
+.code-block .key{color:#4ade80;}
+.code-block .val{color:#fbbf24;}
+.code-block .str{color:#67e8f9;}
+
+.roadmap{display:flex;flex-direction:column;}
+.rm-phase{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);}
+.rm-phase:last-child{border-bottom:none;}
+.rm-left{display:flex;flex-direction:column;align-items:center;min-width:24px;}
+.rm-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0;}
+.rm-line{width:2px;flex:1;background:var(--border);margin:4px 0;}
+.rm-content{flex:1;}
+.rm-phase-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.rm-phase-title{font-size:1rem;font-weight:700;margin-bottom:8px;}
+.rm-topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+.topic-tag{font-size:0.75rem;padding:3px 10px;border-radius:3px;background:var(--s2);border:1px solid var(--border);color:var(--muted);}
+.rm-note{font-size:0.8rem;color:var(--muted);font-style:italic;}
+
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px;}
+.resource-card{background:var(--s1);border:2px solid var(--border);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s;}
+.resource-card:hover{border-color:var(--accent);}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.rc-name{font-size:0.9rem;font-weight:700;}
+.rc-type{font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;border-radius:2px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;}
+.free{background:rgba(22,163,74,0.1);color:var(--accent);border:1px solid rgba(22,163,74,0.3);}
+.paid{background:rgba(234,88,12,0.1);color:var(--orange);border:1px solid rgba(234,88,12,0.3);}
+.freemium{background:rgba(37,99,235,0.1);color:var(--blue);border:1px solid rgba(37,99,235,0.3);}
+.rc-desc{font-size:0.78rem;color:var(--muted);line-height:1.5;}
+.rc-link{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--accent);text-decoration:none;}
+.rc-link:hover{text-decoration:underline;}
+
+.tip-box{background:rgba(22,163,74,0.06);border:2px solid rgba(22,163,74,0.2);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:14px 18px;margin:16px 0;font-size:0.85rem;color:var(--muted);line-height:1.6;}
+.tip-box strong{color:var(--accent);}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+@media(max-width:600px){.two-col{grid-template-columns:1fr;}.hero{padding:50px 20px 40px;}.main{padding:0 20px 60px;}.sticky-nav{padding:0 20px;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="track-label">Track 03</div>
+  <h1>Data Science <em>&amp; ML</em></h1>
+  <p class="hero-sub">Working with data: analysis, statistics, visualisation, predictive modelling, and turning data into decisions. The scientific approach to ML problems.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">5</span><br><span class="stat-label">Phases</span></div>&nbsp;&nbsp;
+    <div class="stat"><span class="stat-val">2–4 Mo</span><br><span class="stat-label">Full Path</span></div>&nbsp;&nbsp;
+    <div class="stat"><span class="stat-val">HIGH</span><br><span class="stat-label">Demand</span></div>
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a class="nav-item" href="#roadmap">Roadmap</a>
+    <a class="nav-item" href="#python">Python + Data</a>
+    <a class="nav-item" href="#eda">EDA &amp; Visualisation</a>
+    <a class="nav-item" href="#statistics">Statistics</a>
+    <a class="nav-item" href="#ml">ML Modelling</a>
+    <a class="nav-item" href="#resources">Resources</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div class="section-info">
+      <div class="section-title">Roadmap</div>
+      <div class="section-meta"><span class="pill pill-time">2–4 Months</span><span class="pill pill-level">Beginner Friendly</span></div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Note:</strong> Data Science and AI/ML Engineering overlap heavily — both use Python, pandas, scikit-learn. If you're doing the AI/ML track, Phase 1–3 here are shared foundations. The distinction: Data Science focuses on <em>understanding data and making decisions from it</em>. ML Engineering focuses on <em>building ML-powered products</em>.</div>
+
+  <div class="roadmap">
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 1 — 2 Weeks</div>
+        <div class="rm-phase-title">Python, Pandas &amp; NumPy</div>
+        <div class="rm-topics"><span class="topic-tag">Python basics</span><span class="topic-tag">Pandas DataFrames</span><span class="topic-tag">NumPy arrays</span><span class="topic-tag">Jupyter Notebooks</span></div>
+        <div class="rm-note">The core toolkit. Everything else builds on these.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 2 — 2 Weeks</div>
+        <div class="rm-phase-title">Exploratory Data Analysis &amp; Visualisation</div>
+        <div class="rm-topics"><span class="topic-tag">Matplotlib</span><span class="topic-tag">Seaborn</span><span class="topic-tag">Plotly</span><span class="topic-tag">Data cleaning</span><span class="topic-tag">Missing values</span><span class="topic-tag">Feature engineering</span></div>
+        <div class="rm-note">This is where 80% of the work actually is — understanding your data before modelling.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 3 — 2 Weeks</div>
+        <div class="rm-phase-title">Statistics Foundations</div>
+        <div class="rm-topics"><span class="topic-tag">Distributions</span><span class="topic-tag">Hypothesis testing</span><span class="topic-tag">A/B testing</span><span class="topic-tag">Correlation vs causation</span><span class="topic-tag">Confidence intervals</span></div>
+        <div class="rm-note">Data science without statistics is just art. This is what separates analysts from data scientists.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 4 — 3 Weeks</div>
+        <div class="rm-phase-title">Machine Learning with scikit-learn</div>
+        <div class="rm-topics"><span class="topic-tag">Regression &amp; classification</span><span class="topic-tag">Cross-validation</span><span class="topic-tag">Hyperparameter tuning</span><span class="topic-tag">Ensembles (XGBoost, LightGBM)</span><span class="topic-tag">Feature importance</span></div>
+        <div class="rm-note">XGBoost wins most tabular data competitions. Learn it deeply.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 5 — Ongoing</div>
+        <div class="rm-phase-title">SQL + Communicating Insights</div>
+        <div class="rm-topics"><span class="topic-tag">SQL fundamentals</span><span class="topic-tag">Window functions</span><span class="topic-tag">Tableau / Power BI / Streamlit</span><span class="topic-tag">Storytelling with data</span></div>
+        <div class="rm-note">SQL is non-negotiable in any data role. Insights only matter if you can communicate them clearly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="python">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <div class="section-title">Python + Data Libraries</div>
+      <div class="section-meta"><span class="pill pill-time">2 Weeks</span></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🐼 Pandas — Your Most-Used Tool</div>
+    <div class="concept-body">Pandas DataFrames are like Excel spreadsheets in code. You'll spend 40% of your time as a data scientist in Pandas.</div>
+    <div class="code-block">
+<span class="key">import</span> pandas as pd
+
+df = pd.read_csv(<span class="str">'sales_data.csv'</span>)
+df.head()                              <span class="comment"># first 5 rows</span>
+df.info()                              <span class="comment"># column types and nulls</span>
+df.describe()                          <span class="comment"># summary stats</span>
+
+<span class="comment"># Filtering</span>
+high_value = df[df[<span class="str">'revenue'</span>] > 10000]
+uk_customers = df[df[<span class="str">'country'</span>] == <span class="str">'UK'</span>]
+
+<span class="comment"># Grouping and aggregating</span>
+monthly = df.groupby(<span class="str">'month'</span>)[<span class="str">'revenue'</span>].agg([<span class="str">'sum'</span>, <span class="str">'mean'</span>, <span class="str">'count'</span>])
+
+<span class="comment"># Handling missing values</span>
+df[<span class="str">'age'</span>].fillna(df[<span class="str">'age'</span>].median(), inplace=<span class="key">True</span>)
+df.dropna(subset=[<span class="str">'email'</span>], inplace=<span class="key">True</span>)
+
+<span class="comment"># Feature engineering</span>
+df[<span class="str">'revenue_per_user'</span>] = df[<span class="str">'revenue'</span>] / df[<span class="str">'users'</span>]
+df[<span class="str">'month'</span>] = pd.to_datetime(df[<span class="str">'date'</span>]).dt.month
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Kaggle — Python &amp; Pandas Courses</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Free micro-courses. Complete "Python" then "Pandas" — 6 hours total and you'll be productive immediately.</div>
+      <a href="https://www.kaggle.com/learn" class="rc-link">kaggle.com/learn →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Pandas Documentation</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">The official docs have an excellent "10 Minutes to Pandas" getting started guide. Bookmark the API reference.</div>
+      <a href="https://pandas.pydata.org/docs/user_guide/10min.html" class="rc-link">pandas.pydata.org →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="eda">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <div class="section-title">EDA &amp; Data Visualisation</div>
+      <div class="section-meta"><span class="pill pill-time">2 Weeks</span></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-title">📊 The EDA Mindset</div>
+    <div class="concept-body">Exploratory Data Analysis is the process of <strong>getting to know your data</strong> before modelling. You're looking for distributions, outliers, correlations, missing values, and surprises. Most real-world data is messy — EDA is where you find out how messy and decide what to do about it.</div>
+    <div class="code-block">
+<span class="key">import</span> matplotlib.pyplot as plt
+<span class="key">import</span> seaborn as sns
+
+<span class="comment"># Distribution of a numeric feature</span>
+plt.figure(figsize=(<span class="val">10</span>, <span class="val">4</span>))
+sns.histplot(df[<span class="str">'revenue'</span>], bins=<span class="val">50</span>, kde=<span class="key">True</span>)
+plt.title(<span class="str">'Revenue Distribution'</span>)
+
+<span class="comment"># Correlation heatmap</span>
+plt.figure(figsize=(<span class="val">12</span>, <span class="val">8</span>))
+sns.heatmap(df.corr(), annot=<span class="key">True</span>, cmap=<span class="str">'RdYlGn'</span>)
+
+<span class="comment"># Boxplots for outliers</span>
+sns.boxplot(x=<span class="str">'category'</span>, y=<span class="str">'revenue'</span>, data=df)
+
+<span class="comment"># Pair plots — relationships between multiple variables</span>
+sns.pairplot(df[[<span class="str">'revenue'</span>, <span class="str">'users'</span>, <span class="str">'sessions'</span>, <span class="str">'churn'</span>]], hue=<span class="str">'churn'</span>)
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Storytelling with Data (book)</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">Cole Knaflic's book on making charts that communicate clearly. Non-technical but essential. Changes how you think about visualisation.</div>
+      <a href="https://www.storytellingwithdata.com/" class="rc-link">storytellingwithdata.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">From Data to Viz</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Decision tree that tells you which chart type to use based on your data. Invaluable reference.</div>
+      <a href="https://www.data-to-viz.com/" class="rc-link">data-to-viz.com →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="statistics">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-info">
+      <div class="section-title">Statistics for Data Science</div>
+      <div class="section-meta"><span class="pill pill-time">2 Weeks</span></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">📐 The Statistics You Must Know</div>
+    <div class="concept-body">
+      <strong>Distributions:</strong> Normal (bell curve), binomial, Poisson. Real-world data follows these patterns. Knowing which applies to your data shapes your analysis.<br><br>
+      <strong>Hypothesis testing:</strong> Is this difference real or just chance? You run A/B tests, then use p-values to decide whether to trust the result. A p-value under 0.05 means: if there was no real effect, you'd only see results this extreme 5% of the time by random chance.<br><br>
+      <strong>Confidence intervals:</strong> Instead of "the conversion rate is 4.2%", say "the conversion rate is 4.2% ± 0.8% with 95% confidence." This is how you communicate uncertainty — which is always present in data.<br><br>
+      <strong>Correlation vs causation:</strong> Ice cream sales and drowning deaths are correlated (both rise in summer). Hot weather causes both. This is the most important statistical intuition for business decisions.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">StatQuest with Josh Starmer</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">YouTube channel that explains statistics and ML concepts visually and clearly. The most accessible stats resource on the internet. Watch obsessively.</div>
+      <a href="https://www.youtube.com/@statquest" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Think Stats (book)</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Statistics using Python, free online. Written by a data scientist for programmers. Skips the proofs, keeps the intuition.</div>
+      <a href="https://greenteapress.com/wp/think-stats-2e/" class="rc-link">greenteapress.com →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="ml">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-info">
+      <div class="section-title">ML Modelling &amp; Competitions</div>
+      <div class="section-meta"><span class="pill pill-time">3 Weeks</span></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🏆 XGBoost — The Tabular Data King</div>
+    <div class="concept-body">For structured/tabular data (spreadsheets, databases), XGBoost and LightGBM consistently outperform neural networks. They're gradient-boosted decision tree ensembles — powerful, fast, interpretable with SHAP values, and require less data prep than deep learning.</div>
+    <div class="code-block">
+<span class="key">import</span> xgboost as xgb
+<span class="key">from</span> sklearn.model_selection <span class="key">import</span> cross_val_score
+<span class="key">import</span> shap
+
+model = xgb.XGBClassifier(
+    n_estimators=<span class="val">500</span>,
+    max_depth=<span class="val">6</span>,
+    learning_rate=<span class="val">0.1</span>,
+    subsample=<span class="val">0.8</span>,
+    early_stopping_rounds=<span class="val">50</span>
+)
+model.fit(X_train, y_train, eval_set=[(X_val, y_val)])
+
+<span class="comment"># Cross-validate properly</span>
+scores = cross_val_score(model, X, y, cv=<span class="val">5</span>, scoring=<span class="str">'roc_auc'</span>)
+print(f<span class="str">"AUC: {scores.mean():.3f} ± {scores.std():.3f}"</span>)
+
+<span class="comment"># Explain predictions with SHAP</span>
+explainer = shap.TreeExplainer(model)
+shap_values = explainer.shap_values(X_test)
+shap.summary_plot(shap_values, X_test)  <span class="comment"># which features matter most?</span>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Best way to learn:</strong> Enter a Kaggle competition. Even finishing bottom 50% teaches you more than any course. The community notebooks (kernels) show you how experienced data scientists approach real problems. Start with the Titanic competition (the "hello world" of Kaggle), then a current tabular competition.</div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Kaggle Competitions</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">The best practical learning environment for data science. Real data, public notebooks, and a community of experts sharing solutions.</div>
+      <a href="https://www.kaggle.com/competitions" class="rc-link">kaggle.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">ML Course.ai (fast.ai)</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Practical ML with a focus on tabular data and Kaggle. Teaches you to be competitive quickly.</div>
+      <a href="https://course.fast.ai/" class="rc-link">course.fast.ai →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Mode Analytics SQL Tutorial</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Best free SQL course for data scientists — runs in-browser, real datasets, progresses from beginner to window functions.</div>
+      <a href="https://mode.com/sql-tutorial/" class="rc-link">mode.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">DataTalks.Club — ML Zoomcamp</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Free 4-month cohort-based course covering the full ML engineering pipeline. One of the best free programmes available.</div>
+      <a href="https://datatalks.club/courses/mlzoomcamp.html" class="rc-link">datatalks.club →</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) current = s.id; });
+  navItems.forEach(n => { n.classList.toggle('active', n.getAttribute('href') === '#'+current); });
+});
+</script>
+</body>
+</html>

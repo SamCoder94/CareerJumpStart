@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track 5 — Software Engineering & Systems Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0c0c0c;
+  --s1:#141414;
+  --s2:#1c1c1c;
+  --s3:#242424;
+  --border:#2e2e2e;
+  --border2:#3a3a3a;
+  --text:#f0ede8;
+  --muted:#6b6560;
+  --muted2:#8a847e;
+  --accent:#e8c547;
+  --accent2:#c9a82e;
+  --red:#e05c4b;
+  --blue:#5b9bd5;
+  --green:#5db88a;
+  --orange:#e07b3a;
+  --purple:#9b7fd4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-image:
+    linear-gradient(rgba(232,197,71,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,197,71,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── HERO ─── */
+.hero {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 80px 44px 56px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.hero::after {
+  content: 'SE';
+  position: absolute;
+  right: 44px;
+  top: 60px;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 10rem;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border2);
+  letter-spacing: -8px;
+  user-select: none;
+  line-height: 1;
+}
+
+.track-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.track-label::before { content:''; display:block; width:32px; height:1px; background:var(--accent); }
+
+h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  max-width: 700px;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  color: var(--muted2);
+  font-size: 1rem;
+  max-width: 560px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.stat { display: flex; flex-direction: column; gap: 3px; }
+.stat-val { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.stat-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ─── NAV ─── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12,12,12,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 44px;
+  display: flex;
+  overflow-x: auto;
+  gap: 0;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-item {
+  padding: 15px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.nav-item:hover { color: var(--text); }
+.nav-item.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ─── MAIN ─── */
+.main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 44px 100px;
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+
+.section-header {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0;
+  margin-bottom: 36px;
+  align-items: start;
+}
+
+.section-num {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding-top: 10px;
+  font-family: 'Epilogue', monospace;
+}
+
+.section-info {}
+
+.section-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.section-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.pill {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 2px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+.pill-time { color: var(--accent); border-color: rgba(232,197,71,0.3); background: rgba(232,197,71,0.07); }
+.pill-level { color: var(--green); border-color: rgba(93,184,138,0.3); background: rgba(93,184,138,0.07); }
+.pill-hard { color: var(--red); border-color: rgba(224,92,75,0.3); background: rgba(224,92,75,0.07); }
+.pill-hot { color: var(--orange); border-color: rgba(224,123,58,0.3); background: rgba(224,123,58,0.07); }
+
+/* ─── CONCEPT BLOCKS ─── */
+.concept {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 26px 28px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.concept.accent-left { border-left: 3px solid var(--accent); }
+.concept.red-left { border-left: 3px solid var(--red); }
+.concept.blue-left { border-left: 3px solid var(--blue); }
+.concept.green-left { border-left: 3px solid var(--green); }
+
+.concept-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.concept-body {
+  font-size: 0.875rem;
+  color: var(--muted2);
+  line-height: 1.8;
+  font-weight: 300;
+}
+.concept-body strong { color: var(--text); font-weight: 600; }
+.concept-body em { color: var(--accent); font-style: normal; }
+.concept-body code {
+  font-family: 'Menlo','Consolas',monospace;
+  font-size: 0.8rem;
+  background: var(--s3);
+  padding: 2px 6px;
+  border-radius: 2px;
+  color: var(--accent);
+}
+
+/* ─── CODE ─── */
+.code-block {
+  background: #080808;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 22px 24px;
+  margin: 14px 0;
+  overflow-x: auto;
+  font-family: 'Menlo','Consolas','Courier New',monospace;
+  font-size: 0.775rem;
+  line-height: 1.85;
+  color: #c8c0b0;
+}
+.code-block .comment { color: #3a3530; font-style: italic; }
+.code-block .key { color: var(--blue); }
+.code-block .val { color: var(--green); }
+.code-block .str { color: var(--accent); }
+.code-block .type { color: var(--purple); }
+.code-block .fn { color: var(--orange); }
+.code-block .num { color: var(--red); }
+.code-block .kw { color: #9b7fd4; }
+.code-block .op { color: var(--muted2); }
+
+/* ─── ROADMAP ─── */
+.roadmap { display: flex; flex-direction: column; }
+
+.rm-phase {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 22px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rm-phase:last-child { border-bottom: none; }
+
+.rm-left { display: flex; flex-direction: column; align-items: center; }
+.rm-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  outline: 1px solid var(--accent);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.rm-line { width: 1px; flex: 1; background: var(--border); margin: 5px 0; }
+
+.rm-content {}
+.rm-phase-label {
+  font-size: 9px; font-weight: 700;
+  color: var(--accent); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+.rm-phase-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 10px; line-height: 1.3;
+}
+.rm-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.topic-tag {
+  font-size: 0.72rem; padding: 3px 10px;
+  border-radius: 2px; background: var(--s2);
+  border: 1px solid var(--border); color: var(--muted2);
+  font-weight: 500;
+}
+.rm-note { font-size: 0.78rem; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+/* ─── RESOURCES ─── */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.resource-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.resource-card:hover { border-color: var(--accent); background: var(--s2); }
+
+.rc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.rc-name { font-size: 0.88rem; font-weight: 700; line-height: 1.3; }
+
+.rc-type {
+  font-size: 8px; font-weight: 700;
+  padding: 3px 8px; border-radius: 2px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  white-space: nowrap; flex-shrink: 0;
+  border: 1px solid;
+}
+.free { color: var(--green); background: rgba(93,184,138,0.1); border-color: rgba(93,184,138,0.25); }
+.paid { color: var(--orange); background: rgba(224,123,58,0.1); border-color: rgba(224,123,58,0.25); }
+.freemium { color: var(--blue); background: rgba(91,155,213,0.1); border-color: rgba(91,155,213,0.25); }
+
+.rc-desc { font-size: 0.775rem; color: var(--muted2); line-height: 1.6; font-weight: 300; }
+.rc-link {
+  font-size: 0.74rem; font-weight: 600;
+  color: var(--accent); text-decoration: none;
+  letter-spacing: 0.3px;
+}
+.rc-link:hover { text-decoration: underline; }
+
+/* ─── CALLOUT BOXES ─── */
+.callout {
+  border-radius: 4px;
+  padding: 18px 22px;
+  margin: 18px 0;
+  font-size: 0.855rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.callout-yellow { background: rgba(232,197,71,0.06); border: 1px solid rgba(232,197,71,0.2); border-left: 3px solid var(--accent); color: var(--muted2); }
+.callout-yellow strong { color: var(--accent); font-weight: 600; }
+.callout-red { background: rgba(224,92,75,0.06); border: 1px solid rgba(224,92,75,0.2); border-left: 3px solid var(--red); color: var(--muted2); }
+.callout-red strong { color: var(--red); font-weight: 600; }
+.callout-blue { background: rgba(91,155,213,0.06); border: 1px solid rgba(91,155,213,0.2); border-left: 3px solid var(--blue); color: var(--muted2); }
+.callout-blue strong { color: var(--blue); font-weight: 600; }
+.callout-green { background: rgba(93,184,138,0.06); border: 1px solid rgba(93,184,138,0.2); border-left: 3px solid var(--green); color: var(--muted2); }
+.callout-green strong { color: var(--green); font-weight: 600; }
+
+/* ─── GRIDS ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 16px 0; }
+
+/* ─── DIAGRAM ─── */
+.diagram {
+  background: #050505;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin: 16px 0;
+  font-family: 'Menlo','Consolas',monospace;
+  font-size: 0.75rem;
+  line-height: 2;
+  color: var(--muted);
+  overflow-x: auto;
+}
+.diagram .box { color: var(--accent); font-weight: 700; }
+.diagram .arrow { color: var(--border2); }
+.diagram .label { color: var(--muted2); font-style: italic; }
+.diagram .highlight { color: var(--green); }
+.diagram .warn { color: var(--red); }
+
+/* ─── COMPARISON TABLE ─── */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.82rem;
+}
+.compare-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.compare-table td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  color: var(--muted2);
+  vertical-align: top;
+  line-height: 1.5;
+  font-weight: 300;
+}
+.compare-table td strong { color: var(--text); font-weight: 600; }
+.compare-table tr:hover td { background: var(--s1); }
+
+/* ─── PHASE BADGE ─── */
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(232,197,71,0.1);
+  border: 1px solid rgba(232,197,71,0.25);
+  border-radius: 2px;
+  padding: 4px 12px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ─── DIVIDER ─── */
+.section-divider {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin: 28px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-divider::before, .section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+@media(max-width:680px) {
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .hero { padding: 56px 20px 40px; }
+  .hero::after { display: none; }
+  .main { padding: 0 20px 60px; }
+  .sticky-nav .nav-inner { padding: 0 20px; }
+  .section-header { grid-template-columns: 1fr; }
+  .section-num { display: none; }
+  .rm-phase { grid-template-columns: 20px 1fr; gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ HERO -->
+<div class="hero">
+  <div class="track-label">Track 05</div>
+  <h1>Software Engineering &amp; <em>Systems Design</em></h1>
+  <p class="hero-sub">Ground-up software engineering — how to write excellent code, design scalable systems, architect distributed services, and think like a senior engineer. As deep as the AI/ML track.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">9</span><span class="stat-label">Phases</span></div>
+    <div class="stat"><span class="stat-val">5–7</span><span class="stat-label">Months Full Path</span></div>
+    <div class="stat"><span class="stat-val">~12hrs</span><span class="stat-label">Per Week</span></div>
+    <div class="stat"><span class="stat-val">CORE</span><span class="stat-label">Underpins Everything</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a class="nav-item" href="#roadmap">Roadmap</a>
+    <a class="nav-item" href="#foundations">Foundations</a>
+    <a class="nav-item" href="#dsa">Data Structures &amp; Algorithms</a>
+    <a class="nav-item" href="#languages">Languages &amp; Paradigms</a>
+    <a class="nav-item" href="#software-design">Software Design</a>
+    <a class="nav-item" href="#databases">Databases</a>
+    <a class="nav-item" href="#networking">Networking &amp; APIs</a>
+    <a class="nav-item" href="#systems">Systems Architecture</a>
+    <a class="nav-item" href="#distributed">Distributed Systems</a>
+    <a class="nav-item" href="#system-design">System Design Interviews</a>
+    <a class="nav-item" href="#resources">All Resources</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ MAIN -->
+<div class="main">
+
+<!-- ════ ROADMAP ════ -->
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div class="section-info">
+      <div class="section-title">Your Learning Roadmap</div>
+      <div class="section-meta">
+        <span class="pill pill-level">Beginner → Senior Engineer</span>
+        <span class="pill pill-time">5–7 Months</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-yellow">
+    <strong>What this track actually builds.</strong> Most coding tutorials teach you to write code that works. This track teaches you to write code that works <em>at scale</em>, that your teammates can understand and modify, that survives the real world. The difference between a junior and senior engineer isn't the ability to code — it's the ability to make the right architectural decisions before a single line is written.
+  </div>
+
+  <div class="roadmap">
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 1 — 2–3 Weeks</div>
+        <div class="rm-phase-title">Programming Foundations</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Variables &amp; types</span><span class="topic-tag">Control flow</span>
+          <span class="topic-tag">Functions</span><span class="topic-tag">Memory model (stack vs heap)</span>
+          <span class="topic-tag">Recursion</span><span class="topic-tag">Error handling</span>
+        </div>
+        <div class="rm-note">If you have "some coding experience", skim this but make sure you deeply understand the memory model and recursion.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 2 — 4–6 Weeks</div>
+        <div class="rm-phase-title">Data Structures &amp; Algorithms</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Arrays &amp; hash maps</span><span class="topic-tag">Linked lists</span>
+          <span class="topic-tag">Stacks &amp; queues</span><span class="topic-tag">Trees &amp; graphs</span>
+          <span class="topic-tag">Sorting</span><span class="topic-tag">Big-O notation</span>
+          <span class="topic-tag">Dynamic programming</span><span class="topic-tag">Binary search</span>
+        </div>
+        <div class="rm-note">The foundation of all serious engineering interviews. Understanding these shapes how you think about every problem you'll ever solve.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 3 — 2 Weeks</div>
+        <div class="rm-phase-title">Languages &amp; Programming Paradigms</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Object-oriented programming</span><span class="topic-tag">Functional programming</span>
+          <span class="topic-tag">Type systems</span><span class="topic-tag">Compiled vs interpreted</span>
+          <span class="topic-tag">Concurrency models</span>
+        </div>
+        <div class="rm-note">Language choice is less important than understanding the paradigms. But pick one to go deep: Python for breadth, Go for systems/backend, TypeScript for full-stack.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 4 — 3 Weeks</div>
+        <div class="rm-phase-title">Software Design Principles</div>
+        <div class="rm-topics">
+          <span class="topic-tag">SOLID principles</span><span class="topic-tag">Design patterns</span>
+          <span class="topic-tag">Clean code</span><span class="topic-tag">Refactoring</span>
+          <span class="topic-tag">Testing (unit, integration, e2e)</span><span class="topic-tag">Code review</span>
+        </div>
+        <div class="rm-note">Writing code that works is not enough. Writing code that others can maintain is the real craft.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 5 — 2–3 Weeks</div>
+        <div class="rm-phase-title">Databases — Relational &amp; NoSQL</div>
+        <div class="rm-topics">
+          <span class="topic-tag">SQL fundamentals</span><span class="topic-tag">Indexing</span>
+          <span class="topic-tag">Transactions &amp; ACID</span><span class="topic-tag">Query optimisation</span>
+          <span class="topic-tag">NoSQL patterns</span><span class="topic-tag">When to use what</span>
+        </div>
+        <div class="rm-note">Every application needs storage. Bad database choices and missing indexes cause the majority of real-world performance problems.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 6 — 2 Weeks</div>
+        <div class="rm-phase-title">Networking &amp; APIs</div>
+        <div class="rm-topics">
+          <span class="topic-tag">HTTP/HTTPS deeply</span><span class="topic-tag">REST design</span>
+          <span class="topic-tag">GraphQL</span><span class="topic-tag">gRPC</span>
+          <span class="topic-tag">WebSockets</span><span class="topic-tag">Authentication (JWT, OAuth)</span>
+        </div>
+        <div class="rm-note">All modern software is networked. Understanding how data travels between services is fundamental.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 7 — 3 Weeks</div>
+        <div class="rm-phase-title">Systems Architecture Patterns</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Monoliths vs microservices</span><span class="topic-tag">Event-driven architecture</span>
+          <span class="topic-tag">Message queues (Kafka, RabbitMQ)</span><span class="topic-tag">Caching strategies</span>
+          <span class="topic-tag">CDNs</span><span class="topic-tag">Load balancing</span>
+        </div>
+        <div class="rm-note">How real production systems are structured. The blueprint layer above the code layer.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 8 — 3–4 Weeks</div>
+        <div class="rm-phase-title">Distributed Systems</div>
+        <div class="rm-topics">
+          <span class="topic-tag">CAP theorem</span><span class="topic-tag">Consistency models</span>
+          <span class="topic-tag">Consensus (Raft, Paxos)</span><span class="topic-tag">Replication</span>
+          <span class="topic-tag">Partitioning / sharding</span><span class="topic-tag">Failure modes</span>
+        </div>
+        <div class="rm-note">The deep theory behind everything at scale. This is what separates mid-level from senior/staff engineers.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 9 — Ongoing</div>
+        <div class="rm-phase-title">System Design Practice</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Design Twitter / URL shortener / Uber / YouTube</span>
+          <span class="topic-tag">Back-of-envelope estimation</span><span class="topic-tag">Trade-off articulation</span>
+        </div>
+        <div class="rm-note">The culmination — synthesise everything into coherent architectural solutions for real-world systems. This is the senior engineer interview.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FOUNDATIONS ════ -->
+<div class="section" id="foundations">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <div class="section-title">Programming Foundations</div>
+      <div class="section-meta">
+        <span class="pill pill-time">2–3 Weeks</span>
+        <span class="pill pill-level">Beginner</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">🧠 How Computers Actually Execute Code</div>
+    <div class="concept-body">
+      Most beginners learn <em>syntax</em> without understanding what the machine is doing. Understanding the execution model makes you a dramatically better debugger and a better systems thinker.<br><br>
+      <strong>The CPU</strong> fetches instructions from memory, decodes them, executes them. It works on registers — tiny, extremely fast memory slots. Everything in your code eventually becomes CPU instructions operating on these registers.<br><br>
+      <strong>The call stack</strong> tracks function calls. When you call a function, a "stack frame" is pushed containing the function's local variables and the return address. When the function returns, the frame is popped. Stack overflow literally means the stack ran out of space — usually from unbounded recursion.<br><br>
+      <strong>The heap</strong> is where dynamically allocated memory lives — objects you create at runtime. In languages like C you manage this manually (<code>malloc</code>/<code>free</code>). In Python/Java/Go, a garbage collector reclaims unused heap memory automatically. Understanding heap vs stack prevents a whole class of bugs.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title">🔄 Recursion — Think Clearly About It</div>
+      <div class="concept-body">
+        Recursion is a function calling itself. Every recursive solution has two parts:<br><br>
+        <strong>Base case:</strong> When to stop.<br>
+        <strong>Recursive case:</strong> A smaller version of the same problem.<br><br>
+        The key insight: each recursive call is a completely independent function invocation with its own stack frame. Trace this on paper until it's visceral — it's the foundation of tree/graph traversal.
+      </div>
+    </div>
+    <div class="concept">
+      <div class="concept-title">⚡ Compiled vs Interpreted</div>
+      <div class="concept-body">
+        <strong>Compiled</strong> (C, Go, Rust): Source code → machine code before running. Fast at runtime. Errors caught at compile time.<br><br>
+        <strong>Interpreted</strong> (Python, Ruby): Source code read line-by-line at runtime. Slower but flexible, faster development cycles.<br><br>
+        <strong>JIT-compiled</strong> (Java, JS V8, .NET): Starts interpreted, hot code paths compiled at runtime. Best of both.
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🌐 Pick Your Language — Guidance for This Track</div>
+    <div class="concept-body">
+      You need to be proficient in at least one language deeply. Here's an honest assessment:<br><br>
+      <strong>Python:</strong> Best for ML/data + quick prototyping. Easiest to learn. Slow at runtime but fast to write. Start here if you're doing the AI/ML track alongside this.<br><br>
+      <strong>TypeScript/JavaScript:</strong> Runs everywhere — browser and server (Node.js). Full-stack capable. Enormous ecosystem. Weak type system historically, TypeScript fixes this. Best for web products.<br><br>
+      <strong>Go:</strong> Google's systems language. Excellent for APIs, microservices, CLI tools. Simple syntax, blazingly fast, excellent concurrency model (goroutines). Increasingly the backend language of choice at scale-ups.<br><br>
+      <strong>Java / Kotlin:</strong> Enterprise standard. Mature ecosystem. Android development. Verbose but rock-solid. Kotlin modernises Java significantly.<br><br>
+      <strong>Rust:</strong> Systems programming with memory safety. No garbage collector — you manage memory but the compiler prevents bugs. Steep learning curve. Incredible performance. Growing fast.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">CS50 — Harvard's Intro to CS</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">The most watched CS course in the world. Starts in C (teaches memory) then moves to Python, SQL, JavaScript. Dense, rigorous, excellent. Even experienced programmers learn from it.</div>
+      <a href="https://cs50.harvard.edu/x/" class="rc-link">cs50.harvard.edu →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">The Odin Project</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Full-stack web dev curriculum — free, project-based, community-driven. Best if your goal is web engineering. Covers JS, Node, databases, Git, and deployment.</div>
+      <a href="https://www.theodinproject.com/" class="rc-link">theodinproject.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Go Tour — Learn Go</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Official interactive Go tutorial in the browser. The best way to learn Go's syntax and idioms. Clean, fast, complete.</div>
+      <a href="https://go.dev/tour/" class="rc-link">go.dev →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DATA STRUCTURES & ALGORITHMS ════ -->
+<div class="section" id="dsa">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <div class="section-title">Data Structures &amp; Algorithms</div>
+      <div class="section-meta">
+        <span class="pill pill-time">4–6 Weeks</span>
+        <span class="pill pill-hard">🎯 Interview Critical</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-yellow">
+    <strong>Why this matters beyond interviews.</strong> Knowing when to use a hash map vs a sorted set vs a heap vs a graph is a fundamental engineering skill. It determines whether your code handles 1,000 users or 1,000,000. It shapes how you think about every problem. The interview focus is a useful forcing function but the real value is the thinking patterns.
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">📐 Big-O Notation — Measuring Efficiency</div>
+    <div class="concept-body">
+      Big-O describes how an algorithm's performance scales with input size. Ignore constants and lower-order terms — only the dominant term matters.<br><br>
+      <strong>O(1)</strong> — Constant time. Hash map lookup, array access by index. Doesn't grow with input. Ideal.<br>
+      <strong>O(log n)</strong> — Logarithmic. Binary search, balanced BST operations. Doubles input → adds one step. Excellent.<br>
+      <strong>O(n)</strong> — Linear. Scanning a list once. Input doubles → time doubles. Usually acceptable.<br>
+      <strong>O(n log n)</strong> — Merge sort, heap sort. The best achievable for comparison-based sorting.<br>
+      <strong>O(n²)</strong> — Nested loops over the same data. Bubble sort. Becomes painfully slow at scale.<br>
+      <strong>O(2ⁿ)</strong> — Exponential. Brute-force combinatorics. Breaks above n=25 or so. Usually means you need a smarter algorithm.
+    </div>
+  </div>
+
+  <div class="section-divider">Core Data Structures</div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title">🗃️ Hash Maps (Dictionaries)</div>
+      <div class="concept-body">
+        The most practically important data structure. Maps keys to values in O(1) average time for get/set/delete. Under the hood: compute a hash of the key → use it as an array index → handle collisions.<br><br>
+        <strong>When to reach for it:</strong> Any time you need to check membership, count frequencies, cache results of expensive computations, or group items by a property. Solves a surprising fraction of algorithm problems.
+      </div>
+      <div class="code-block">
+<span class="comment"># Count character frequencies — classic hash map pattern</span>
+<span class="kw">def</span> <span class="fn">char_frequency</span>(s: <span class="type">str</span>) -> <span class="type">dict</span>:
+    freq = {}
+    <span class="kw">for</span> char <span class="kw">in</span> s:
+        freq[char] = freq.<span class="fn">get</span>(char, <span class="num">0</span>) + <span class="num">1</span>
+    <span class="kw">return</span> freq
+<span class="comment"># O(n) time, O(k) space where k = unique chars</span>
+      </div>
+    </div>
+    <div class="concept">
+      <div class="concept-title">🌳 Trees &amp; Binary Search Trees</div>
+      <div class="concept-body">
+        A tree is a hierarchical data structure — nodes connected by edges, one root, no cycles. Binary trees have at most 2 children per node.<br><br>
+        <strong>BST property:</strong> Left subtree values < node value < right subtree values. This enables O(log n) search — like binary search but on dynamic data.<br><br>
+        <strong>Balanced BSTs</strong> (AVL, Red-Black): Automatically rebalance to maintain O(log n). Used in database indexes, language runtimes (Java's TreeMap), and file systems.
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title">📊 Heaps (Priority Queues)</div>
+      <div class="concept-body">
+        A heap gives you O(1) access to the minimum (or maximum) element, and O(log n) insertion/removal. Implemented as a complete binary tree stored in an array — no pointers needed.<br><br>
+        <strong>Use when:</strong> You repeatedly need the "most important" item. Task scheduling, Dijkstra's shortest path, finding the k-th largest element, merging sorted lists.
+      </div>
+      <div class="code-block">
+<span class="key">import</span> heapq
+
+<span class="comment"># Python heapq is a min-heap</span>
+heap = []
+heapq.<span class="fn">heappush</span>(heap, <span class="num">3</span>)
+heapq.<span class="fn">heappush</span>(heap, <span class="num">1</span>)
+heapq.<span class="fn">heappush</span>(heap, <span class="num">5</span>)
+smallest = heapq.<span class="fn">heappop</span>(heap)  <span class="comment"># 1 — O(log n)</span>
+      </div>
+    </div>
+    <div class="concept">
+      <div class="concept-title">🕸️ Graphs</div>
+      <div class="concept-body">
+        A graph is nodes (vertices) + connections (edges). Trees are a special case of graphs (connected, acyclic).<br><br>
+        <strong>Directed</strong> (edges have direction — like Twitter follows) vs <strong>Undirected</strong> (like Facebook friends).<br>
+        <strong>Weighted</strong> (edges have costs — like road distances) vs <strong>Unweighted</strong>.<br><br>
+        <strong>Traversal algorithms:</strong><br>
+        BFS (Breadth-First): Find shortest path, explore level by level.<br>
+        DFS (Depth-First): Detect cycles, topological sort, maze solving.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Core Algorithm Patterns</div>
+
+  <div class="concept">
+    <div class="concept-title">🎯 The Patterns That Solve ~80% of LeetCode Problems</div>
+    <div class="concept-body">
+      Rather than memorising solutions, learn these patterns and you can derive solutions:<br><br>
+      <strong>Two Pointers:</strong> Two indices moving through an array. Solves pair-sum, palindrome check, container with most water. O(n) instead of O(n²).<br><br>
+      <strong>Sliding Window:</strong> A sub-array of variable or fixed size that "slides" through the data. Solves max sum subarray, longest substring without repeating characters.<br><br>
+      <strong>Binary Search:</strong> Not just for sorted arrays — applicable whenever the search space is monotone (if condition true at x, true for all x > x). The pattern: shrink search space by half each step.<br><br>
+      <strong>BFS / DFS on graphs:</strong> BFS uses a queue (deque), DFS uses a stack (or recursion). Know both cold — they appear in tree problems, grid problems, network problems.<br><br>
+      <strong>Dynamic Programming:</strong> Solve complex problems by combining solutions to overlapping sub-problems. Two approaches: <em>top-down</em> (recursion + memoisation) or <em>bottom-up</em> (fill a table). Core examples: Fibonacci, longest common subsequence, knapsack problem, coin change.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">💡 Dynamic Programming — The Hardest, Most Rewarding Pattern</div>
+    <div class="concept-body">DP feels magical once it clicks. The key question: <em>"What subproblem do I need to solve first?"</em></div>
+    <div class="code-block">
+<span class="comment"># Classic DP: Coin Change (minimum coins to make amount)</span>
+<span class="comment"># coins = [1, 5, 10, 25], amount = 41 → answer: 4 (25+10+5+1)</span>
+
+<span class="kw">def</span> <span class="fn">coin_change</span>(coins: <span class="type">list[int]</span>, amount: <span class="type">int</span>) -> <span class="type">int</span>:
+    <span class="comment"># dp[i] = minimum coins needed to make amount i</span>
+    dp = [<span class="fn">float</span>(<span class="str">'inf'</span>)] * (amount + <span class="num">1</span>)
+    dp[<span class="num">0</span>] = <span class="num">0</span>   <span class="comment"># base case: 0 coins needed for amount 0</span>
+
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, amount + <span class="num">1</span>):
+        <span class="kw">for</span> coin <span class="kw">in</span> coins:
+            <span class="kw">if</span> coin <= i:
+                <span class="comment"># Either use this coin + solve for remaining amount</span>
+                <span class="comment"># Or use whatever was already optimal for this amount</span>
+                dp[i] = <span class="fn">min</span>(dp[i], dp[i - coin] + <span class="num">1</span>)
+
+    <span class="kw">return</span> dp[amount] <span class="kw">if</span> dp[amount] != <span class="fn">float</span>(<span class="str">'inf'</span>) <span class="kw">else</span> -<span class="num">1</span>
+<span class="comment"># O(amount × len(coins)) time — massively better than exponential brute force</span>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Neetcode.io</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Curated 150-problem list + YouTube explanations for every single one. The single best LeetCode study resource. Start here, do the "NeetCode 150" systematically by pattern.</div>
+      <a href="https://neetcode.io/" class="rc-link">neetcode.io →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">LeetCode</div><div class="rc-type freemium">Free + Premium</div></div>
+      <div class="rc-desc">The definitive coding practice platform. 2,500+ problems. Filter by pattern and difficulty. Free tier is sufficient — premium adds company-specific questions.</div>
+      <a href="https://leetcode.com/" class="rc-link">leetcode.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Algorithms Illuminated (Tim Roughgarden)</div><div class="rc-type free">Free on YouTube</div></div>
+      <div class="rc-desc">Stanford's algorithm series on YouTube. Rigorous theoretical foundations without being impenetrable. The textbook counterpart is excellent too.</div>
+      <a href="https://www.youtube.com/@algorithmscoursesstanford" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">The Algorithm Design Manual (Skiena)</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">The classic reference. Uniquely practical — "war stories" from real problems, catalogue of algorithm techniques. Better than CLRS for working engineers.</div>
+      <a href="https://www.algorist.com/" class="rc-link">algorist.com →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ LANGUAGES & PARADIGMS ════ -->
+<div class="section" id="languages">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-info">
+      <div class="section-title">Languages &amp; Programming Paradigms</div>
+      <div class="section-meta">
+        <span class="pill pill-time">2 Weeks</span>
+        <span class="pill pill-level">Conceptual Foundation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">🎭 Object-Oriented Programming (OOP)</div>
+    <div class="concept-body">
+      OOP organises code around <em>objects</em> — bundles of data (fields) and behaviour (methods). The four pillars:<br><br>
+      <strong>Encapsulation:</strong> Hide internal implementation. Expose only what others need. The object manages its own state.<br>
+      <strong>Inheritance:</strong> A class inherits fields and methods from a parent class. Avoid deep hierarchies — they create tight coupling. Prefer composition over inheritance in modern codebases.<br>
+      <strong>Polymorphism:</strong> Different objects respond to the same interface differently. A <code>Shape.area()</code> call works for Circle, Rectangle, Triangle without the caller knowing which it got.<br>
+      <strong>Abstraction:</strong> Hide complexity behind a simple interface. A <code>List</code> interface works whether implemented as an array or linked list.
+    </div>
+    <div class="code-block">
+<span class="comment"># Polymorphism example — same interface, different behaviour</span>
+<span class="kw">from</span> abc <span class="kw">import</span> ABC, abstractmethod
+<span class="kw">import</span> math
+
+<span class="kw">class</span> <span class="type">Shape</span>(ABC):
+    @abstractmethod
+    <span class="kw">def</span> <span class="fn">area</span>(self) -> <span class="type">float</span>: ...
+
+    @abstractmethod
+    <span class="kw">def</span> <span class="fn">perimeter</span>(self) -> <span class="type">float</span>: ...
+
+<span class="kw">class</span> <span class="type">Circle</span>(<span class="type">Shape</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, radius: <span class="type">float</span>):
+        self.radius = radius
+
+    <span class="kw">def</span> <span class="fn">area</span>(self) -> <span class="type">float</span>:
+        <span class="kw">return</span> math.pi * self.radius ** <span class="num">2</span>
+
+    <span class="kw">def</span> <span class="fn">perimeter</span>(self) -> <span class="type">float</span>:
+        <span class="kw">return</span> <span class="num">2</span> * math.pi * self.radius
+
+<span class="comment"># The caller doesn't care which Shape it has</span>
+<span class="kw">def</span> <span class="fn">print_stats</span>(shape: <span class="type">Shape</span>):
+    print(f<span class="str">"Area: {shape.area():.2f}, Perimeter: {shape.perimeter():.2f}"</span>)
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">λ Functional Programming — The Ideas You Need</div>
+    <div class="concept-body">
+      FP treats computation as evaluating mathematical functions, avoiding shared mutable state. You don't need to go full Haskell — these FP ideas will improve any code you write:<br><br>
+      <strong>Pure functions:</strong> Same input always produces same output. No side effects. Trivially testable, trivially composable.<br>
+      <strong>Immutability:</strong> Never mutate data — create new versions. Eliminates entire classes of bugs, especially in concurrent code.<br>
+      <strong>Higher-order functions:</strong> Functions that take functions as arguments or return them. <code>map</code>, <code>filter</code>, <code>reduce</code> — once you see these, loops feel primitive.<br>
+      <strong>Composition:</strong> Build complex behaviour by chaining simple functions. Each function does one thing; you compose them to do complex things.
+    </div>
+    <div class="code-block">
+<span class="comment"># FP in Python — processing a pipeline of data</span>
+orders = [
+    {<span class="str">'product'</span>: <span class="str">'laptop'</span>, <span class="str">'price'</span>: <span class="num">999</span>, <span class="str">'qty'</span>: <span class="num">2</span>},
+    {<span class="str">'product'</span>: <span class="str">'mouse'</span>,  <span class="str">'price'</span>: <span class="num">29</span>,  <span class="str">'qty'</span>: <span class="num">5</span>},
+    {<span class="str">'product'</span>: <span class="str">'monitor'</span>,<span class="str">'price'</span>: <span class="num">399</span>, <span class="str">'qty'</span>: <span class="num">1</span>},
+]
+
+<span class="comment"># Functional pipeline: filter → transform → reduce</span>
+high_value_revenue = <span class="fn">sum</span>(
+    o[<span class="str">'price'</span>] * o[<span class="str">'qty'</span>]                <span class="comment"># transform</span>
+    <span class="kw">for</span> o <span class="kw">in</span> orders                         <span class="comment"># iterate</span>
+    <span class="kw">if</span> o[<span class="str">'price'</span>] * o[<span class="str">'qty'</span>] > <span class="num">500</span>         <span class="comment"># filter</span>
+)  <span class="comment"># Result: 1998 + 399 = 2397</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">⚡ Concurrency vs Parallelism — Critical for Systems</div>
+    <div class="concept-body">
+      <strong>Concurrency</strong> is dealing with multiple things at once (not necessarily simultaneously). A web server handles 1,000 requests — not all at the same instant, but all in flight.<br>
+      <strong>Parallelism</strong> is doing multiple things simultaneously — multiple CPU cores each running a thread.<br><br>
+      <strong>Threads</strong> share memory — fast to communicate, prone to race conditions. Need locks/mutexes to protect shared state.<br>
+      <strong>Processes</strong> have separate memory — safe from each other's bugs, slower to communicate (IPC).<br>
+      <strong>Async / event loop</strong> (Node.js, Python asyncio): Single thread, never blocks — while waiting for I/O, serves other requests. Excellent for I/O-bound workloads.<br>
+      <strong>Goroutines</strong> (Go): Lightweight managed threads, channels for communication. The cleanest concurrency model in mainstream use.
+    </div>
+  </div>
+</div>
+
+<!-- ════ SOFTWARE DESIGN ════ -->
+<div class="section" id="software-design">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-info">
+      <div class="section-title">Software Design Principles</div>
+      <div class="section-meta">
+        <span class="pill pill-time">3 Weeks</span>
+        <span class="pill pill-hot">🔥 Separates Good from Great</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-blue">
+    <strong>The craft layer.</strong> Any competent programmer can make code that works. The craft is making code that a colleague can understand, modify six months later, and extend without breaking existing behaviour. This is what senior engineers are evaluated on.
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">📐 SOLID Principles</div>
+    <div class="concept-body">
+      Five principles for writing maintainable object-oriented code, introduced by Robert Martin. Apply them as heuristics, not laws.<br><br>
+      <strong>S — Single Responsibility:</strong> A class/module should have one reason to change. A <code>User</code> class that also handles email sending and database persistence has three reasons to change — split it.<br><br>
+      <strong>O — Open/Closed:</strong> Open for extension, closed for modification. Add new behaviour by adding new code, not editing existing code. Achieved through abstractions and dependency injection.<br><br>
+      <strong>L — Liskov Substitution:</strong> Subtypes must be substitutable for their base types without breaking behaviour. If <code>Square extends Rectangle</code> but setting width and height independently breaks Square, you've violated LSP.<br><br>
+      <strong>I — Interface Segregation:</strong> Prefer many small, specific interfaces over one large general-purpose one. Don't force clients to depend on methods they don't use.<br><br>
+      <strong>D — Dependency Inversion:</strong> Depend on abstractions, not concretions. Your business logic shouldn't import a specific database library — it should depend on a <code>Repository</code> interface. This makes testing and swapping implementations trivial.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🏗️ Design Patterns — Solutions to Recurring Problems</div>
+    <div class="concept-body">
+      Design patterns are named solutions to common software design problems. Don't memorise them — understand the problem each solves and you'll naturally reach for them when needed.<br><br>
+      <strong>Factory:</strong> Create objects without specifying their exact class. Decouple object creation from usage.<br>
+      <strong>Singleton:</strong> Ensure only one instance of a class exists. Use sparingly — makes testing hard. Configuration objects, connection pools.<br>
+      <strong>Observer:</strong> When one object changes state, all dependents are notified automatically. Events, pub/sub, UI reactive systems.<br>
+      <strong>Strategy:</strong> Define a family of algorithms, encapsulate each, make them interchangeable. Swap sorting strategies, payment methods, authentication providers at runtime.<br>
+      <strong>Decorator:</strong> Add behaviour to objects without changing their class. HTTP middleware, logging wrappers.<br>
+      <strong>Repository:</strong> Abstracts data access behind an interface. Your code calls <code>userRepository.findById()</code> not <code>SELECT * FROM users</code>. Swappable, testable.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title">🧪 Testing Pyramid</div>
+      <div class="concept-body">
+        <strong>Unit tests (many, fast):</strong> Test individual functions in isolation. Mock external dependencies. Should run in milliseconds. Your safety net for refactoring.<br><br>
+        <strong>Integration tests (some):</strong> Test components working together — service + database, or two services calling each other. Slower, catch interface bugs.<br><br>
+        <strong>End-to-end tests (few, slow):</strong> Test the whole system from user interaction to database and back. High value but expensive to write and maintain.
+      </div>
+    </div>
+    <div class="concept">
+      <div class="concept-title">🔁 The Refactoring Mindset</div>
+      <div class="concept-body">
+        Refactoring means changing code structure without changing behaviour. It's ongoing maintenance, not a one-time event.<br><br>
+        <strong>Code smells</strong> to watch for: Long functions (do one thing), deep nesting (flatten with early returns), duplicated code (extract), large classes (split), mysterious variable names (rename).<br><br>
+        Never refactor without tests. Tests are your safety net that catch regressions.
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">✅ Test-Driven Development (TDD)</div>
+    <div class="concept-body">
+      The Red-Green-Refactor cycle: Write a failing test → write the minimum code to make it pass → refactor. TDD forces you to think about the interface before the implementation, produces naturally testable code, and provides instant feedback. It's controversial but worth experiencing — many engineers who try it don't go back.</div>
+    <div class="code-block">
+<span class="comment"># TDD: write test FIRST, then implement</span>
+
+<span class="comment"># Step 1 — write failing test (RED)</span>
+<span class="kw">def</span> <span class="fn">test_transfer_insufficient_funds</span>():
+    account = <span class="type">BankAccount</span>(balance=<span class="num">100</span>)
+    <span class="kw">with</span> <span class="fn">pytest.raises</span>(<span class="type">InsufficientFundsError</span>):
+        account.<span class="fn">transfer</span>(amount=<span class="num">200</span>, to=other_account)
+
+<span class="comment"># Step 2 — implement minimum code to pass (GREEN)</span>
+<span class="kw">class</span> <span class="type">BankAccount</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, balance: <span class="type">float</span>):
+        self._balance = balance
+
+    <span class="kw">def</span> <span class="fn">transfer</span>(self, amount: <span class="type">float</span>, to: <span class="str">'BankAccount'</span>) -> <span class="type">None</span>:
+        <span class="kw">if</span> amount > self._balance:
+            <span class="kw">raise</span> <span class="type">InsufficientFundsError</span>(
+                f<span class="str">"Cannot transfer {amount}, balance is {self._balance}"</span>
+            )
+        self._balance -= amount
+        to._balance += amount
+
+<span class="comment"># Step 3 — refactor for clarity/performance (REFACTOR)</span>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Clean Code (Robert Martin)</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">The most influential book on writing readable, maintainable code. Opinionated and occasionally over-prescriptive, but the core lessons are essential. Read chapters 1–11.</div>
+      <a href="https://www.amazon.co.uk/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882" class="rc-link">Amazon UK →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Refactoring (Martin Fowler)</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">The definitive book on improving existing code. Named every code smell and refactoring technique. JavaScript edition available. Expensive but timeless.</div>
+      <a href="https://refactoring.com/" class="rc-link">refactoring.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Refactoring.Guru</div><div class="rc-type freemium">Free + Paid</div></div>
+      <div class="rc-desc">Design patterns and refactoring techniques explained with clear diagrams and examples in multiple languages. Free for most content.</div>
+      <a href="https://refactoring.guru/" class="rc-link">refactoring.guru →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">A Philosophy of Software Design (Ousterhout)</div><div class="rc-type paid">Book ~£20</div></div>
+      <div class="rc-desc">A brilliant, compact book on managing software complexity. Challenges Clean Code on several points in productive ways. Read after Clean Code.</div>
+      <a href="https://www.amazon.co.uk/Philosophy-Software-Design-John-Ousterhout/dp/1732102201" class="rc-link">Amazon UK →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DATABASES ════ -->
+<div class="section" id="databases">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-info">
+      <div class="section-title">Databases</div>
+      <div class="section-meta">
+        <span class="pill pill-time">2–3 Weeks</span>
+        <span class="pill pill-hot">🔥 Every System Needs Storage</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">🗄️ Relational Databases &amp; SQL — Go Deep Here</div>
+    <div class="concept-body">
+      Relational databases (PostgreSQL, MySQL, SQLite) store data in tables with rows and columns. Relationships between tables are expressed through foreign keys. SQL is the query language — a 50-year-old technology that remains utterly dominant.<br><br>
+      <strong>PostgreSQL</strong> is the best default choice in 2025: open-source, feature-rich (JSON support, full-text search, advanced indexes), production-proven at scale.
+    </div>
+    <div class="code-block">
+<span class="comment">-- Well-designed schema: users, orders, products</span>
+<span class="key">CREATE TABLE</span> users (
+    id          <span class="type">UUID</span>         <span class="key">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+    email       <span class="type">VARCHAR(255)</span> <span class="key">UNIQUE NOT NULL</span>,
+    created_at  <span class="type">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now()
+);
+
+<span class="key">CREATE TABLE</span> orders (
+    id          <span class="type">UUID</span>         <span class="key">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+    user_id     <span class="type">UUID</span>         <span class="key">REFERENCES</span> users(id) <span class="key">ON DELETE CASCADE</span>,
+    total       <span class="type">NUMERIC(10,2)</span> <span class="key">NOT NULL CHECK</span> (total >= <span class="num">0</span>),
+    status      <span class="type">VARCHAR(20)</span>  <span class="key">DEFAULT</span> <span class="str">'pending'</span>,
+    created_at  <span class="type">TIMESTAMPTZ</span> <span class="key">DEFAULT</span> now()
+);
+
+<span class="comment">-- Analytical query with window function</span>
+<span class="key">SELECT</span>
+    u.email,
+    o.total,
+    <span class="fn">SUM</span>(o.total) <span class="key">OVER</span> (<span class="key">PARTITION BY</span> u.id <span class="key">ORDER BY</span> o.created_at) <span class="key">AS</span> running_total,
+    <span class="fn">RANK</span>() <span class="key">OVER</span> (<span class="key">PARTITION BY</span> u.id <span class="key">ORDER BY</span> o.total <span class="key">DESC</span>) <span class="key">AS</span> order_rank
+<span class="key">FROM</span> users u
+<span class="key">JOIN</span> orders o <span class="key">ON</span> u.id = o.user_id
+<span class="key">WHERE</span> o.status = <span class="str">'completed'</span>
+    AND o.created_at >= now() - <span class="key">INTERVAL</span> <span class="str">'30 days'</span>;
+    </div>
+  </div>
+
+  <div class="concept blue-left">
+    <div class="concept-title">⚡ Indexes — The Most Important Performance Tool</div>
+    <div class="concept-body">
+      Without an index, every query scans every row (<em>full table scan</em>). With an index (typically a B-tree), lookups are O(log n). A missing index on a foreign key or frequently-queried column is the single most common cause of database performance problems in real applications.<br><br>
+      <strong>When to index:</strong> Columns in WHERE clauses, JOIN conditions, ORDER BY columns, foreign keys.<br>
+      <strong>Trade-off:</strong> Indexes speed up reads but slow down writes (index must be updated on every INSERT/UPDATE/DELETE). Don't over-index write-heavy tables.
+    </div>
+    <div class="code-block">
+<span class="comment">-- Diagnose slow queries with EXPLAIN ANALYZE</span>
+<span class="key">EXPLAIN ANALYZE</span>
+<span class="key">SELECT</span> * <span class="key">FROM</span> orders <span class="key">WHERE</span> user_id = <span class="str">'abc-123'</span>;
+<span class="comment">-- If output shows "Seq Scan" on a large table → you need an index</span>
+
+<span class="comment">-- Add the missing index</span>
+<span class="key">CREATE INDEX</span> idx_orders_user_id <span class="key">ON</span> orders(user_id);
+<span class="comment">-- Rerun EXPLAIN → should now show "Index Scan"</span>
+
+<span class="comment">-- Partial index: only index completed orders (much smaller)</span>
+<span class="key">CREATE INDEX</span> idx_orders_completed <span class="key">ON</span> orders(created_at)
+    <span class="key">WHERE</span> status = <span class="str">'completed'</span>;
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🔒 ACID Transactions</div>
+    <div class="concept-body">
+      Transactions group multiple operations so they either all succeed or all fail. ACID guarantees:<br><br>
+      <strong>Atomicity:</strong> All operations in the transaction succeed, or none do. Transfer $100 from Alice to Bob: debit Alice AND credit Bob must both happen or neither. No half-states.<br>
+      <strong>Consistency:</strong> The database moves from one valid state to another. Constraints (NOT NULL, CHECK, foreign keys) are always satisfied.<br>
+      <strong>Isolation:</strong> Concurrent transactions don't interfere with each other. Different isolation levels trade performance for correctness (Read Committed, Repeatable Read, Serializable).<br>
+      <strong>Durability:</strong> Once committed, changes survive crashes. Written to disk (WAL — Write-Ahead Log).
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🍃 NoSQL — When and Why</div>
+    <div class="concept-body">
+      NoSQL is not "better than SQL" — it's a different set of tradeoffs, suited to specific problems.<br><br>
+      <strong>Document stores (MongoDB, Firestore):</strong> Store JSON-like documents. No schema — flexible structure. Good for: user profiles, product catalogues, content with variable structure. Bad for: complex relationships, transactions across documents.<br><br>
+      <strong>Key-value stores (Redis, DynamoDB):</strong> Blazingly fast lookups by key. Redis lives in memory — used for caching, sessions, rate limiting, pub/sub. DynamoDB is AWS's managed KV store designed for extreme scale.<br><br>
+      <strong>Wide-column stores (Cassandra, HBase):</strong> Optimised for write-heavy workloads at massive scale. IoT telemetry, time-series data, distributed logging. No joins, no transactions — pure write throughput.<br><br>
+      <strong>Graph databases (Neo4j):</strong> Nodes and edges. Shine when relationships between data are the primary query. Social networks, recommendation engines, fraud detection.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Use The Index, Luke</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">The definitive guide to SQL indexing and query performance. Explains B-tree indexes, why queries slow down, and how to fix them. Essential reading.</div>
+      <a href="https://use-the-index-luke.com/" class="rc-link">use-the-index-luke.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">PostgreSQL Official Documentation</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Unusually excellent official docs. The "Tutorial" and "The SQL Language" sections are the right starting points. Keep as a reference forever.</div>
+      <a href="https://www.postgresql.org/docs/" class="rc-link">postgresql.org →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Designing Data-Intensive Applications (Kleppmann)</div><div class="rc-type paid">Book — The Best</div></div>
+      <div class="rc-desc">The most important book in this entire curriculum. Covers databases, replication, distributed systems, stream processing with extraordinary clarity. Buy and read cover-to-cover.</div>
+      <a href="https://dataintensive.net/" class="rc-link">dataintensive.net →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ NETWORKING & APIs ════ -->
+<div class="section" id="networking">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-info">
+      <div class="section-title">Networking &amp; APIs</div>
+      <div class="section-meta">
+        <span class="pill pill-time">2 Weeks</span>
+        <span class="pill pill-level">Critical Plumbing</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">🌐 HTTP Deeply — The Protocol of the Web</div>
+    <div class="concept-body">
+      HTTP is a request-response protocol over TCP. A client sends a request (method + path + headers + optional body), a server responds (status + headers + body). Know these cold:<br><br>
+      <strong>Methods:</strong> GET (retrieve), POST (create), PUT (replace), PATCH (update fields), DELETE (remove). These are semantics — the server can do anything, but violating the convention confuses everyone.<br><br>
+      <strong>Status codes:</strong> 2xx success, 3xx redirect, 4xx client error, 5xx server error. The important ones: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized (not authenticated), 403 Forbidden (authenticated but not permitted), 404 Not Found, 409 Conflict, 422 Unprocessable Entity, 429 Too Many Requests, 500 Internal Server Error, 503 Service Unavailable.<br><br>
+      <strong>HTTP/2:</strong> Multiplexes multiple requests over one TCP connection (no head-of-line blocking), header compression, binary framing. HTTP/3 uses QUIC (UDP-based) for even better performance on poor networks.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🏛️ REST API Design — Principles</div>
+    <div class="concept-body">
+      REST (Representational State Transfer) is an architectural style for APIs, not a standard. Key constraints:<br><br>
+      <strong>Resource-based URLs:</strong> <code>/users/123/orders</code> not <code>/getUserOrders?userId=123</code>. URLs identify resources, methods express actions on them.<br>
+      <strong>Stateless:</strong> Each request contains everything needed. No server-side session state. Sessions stored in tokens (JWT) sent with each request.<br>
+      <strong>Consistent patterns:</strong> Collection endpoints (<code>GET /posts</code>, <code>POST /posts</code>) and item endpoints (<code>GET /posts/123</code>, <code>PATCH /posts/123</code>, <code>DELETE /posts/123</code>).
+    </div>
+    <div class="code-block">
+<span class="comment"># FastAPI — building a REST API in Python</span>
+<span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI, HTTPException, status
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel
+<span class="kw">from</span> uuid <span class="kw">import</span> UUID, uuid4
+
+app = <span class="type">FastAPI</span>()
+
+<span class="kw">class</span> <span class="type">CreatePostRequest</span>(<span class="type">BaseModel</span>):
+    title: <span class="type">str</span>
+    content: <span class="type">str</span>
+
+<span class="kw">class</span> <span class="type">PostResponse</span>(<span class="type">BaseModel</span>):
+    id: <span class="type">UUID</span>
+    title: <span class="type">str</span>
+    content: <span class="type">str</span>
+
+posts_db: <span class="type">dict</span>[<span class="type">UUID</span>, <span class="type">PostResponse</span>] = {}
+
+@app.<span class="fn">post</span>(<span class="str">"/posts"</span>, response_model=<span class="type">PostResponse</span>, status_code=<span class="num">201</span>)
+<span class="kw">async def</span> <span class="fn">create_post</span>(body: <span class="type">CreatePostRequest</span>) -> <span class="type">PostResponse</span>:
+    post = <span class="type">PostResponse</span>(id=<span class="fn">uuid4</span>(), **body.<span class="fn">model_dump</span>())
+    posts_db[post.id] = post
+    <span class="kw">return</span> post
+
+@app.<span class="fn">get</span>(<span class="str">"/posts/{post_id}"</span>, response_model=<span class="type">PostResponse</span>)
+<span class="kw">async def</span> <span class="fn">get_post</span>(post_id: <span class="type">UUID</span>) -> <span class="type">PostResponse</span>:
+    <span class="kw">if</span> post_id <span class="kw">not in</span> posts_db:
+        <span class="kw">raise</span> <span class="type">HTTPException</span>(status_code=<span class="num">404</span>, detail=<span class="str">"Post not found"</span>)
+    <span class="kw">return</span> posts_db[post_id]
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title">📡 GraphQL — When REST Isn't Enough</div>
+      <div class="concept-body">
+        REST's problem: over-fetching (getting more data than needed) and under-fetching (needing multiple requests to get related data). GraphQL lets clients request exactly the fields they need in a single query.<br><br>
+        <strong>Use GraphQL when:</strong> Multiple client types (mobile vs web) have different data needs; complex, deeply nested data relationships; rapid product iteration where API shape changes often.
+      </div>
+    </div>
+    <div class="concept">
+      <div class="concept-title">⚡ gRPC — Service-to-Service</div>
+      <div class="concept-body">
+        gRPC uses Protocol Buffers (binary serialisation) over HTTP/2. 5–10× more efficient than JSON over REST. Strongly typed contracts via <code>.proto</code> files, auto-generated clients in any language.<br><br>
+        <strong>Use gRPC when:</strong> Internal microservice-to-microservice calls where performance matters; polyglot environments; you want a strict interface contract between teams.
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🔐 Authentication &amp; Authorisation</div>
+    <div class="concept-body">
+      <strong>Authentication:</strong> Who are you? <strong>Authorisation:</strong> What are you allowed to do? Different problems.<br><br>
+      <strong>JWT (JSON Web Token):</strong> A signed token containing user claims. Server verifies the signature without hitting a database — stateless. Structure: <code>header.payload.signature</code>. Store in HttpOnly cookies (not localStorage — XSS risk). Short expiry (15 min) + refresh tokens (7 days in secure cookie).<br><br>
+      <strong>OAuth 2.0 / OIDC:</strong> The standard for delegated authorisation ("Login with Google"). You're not building it yourself — use a provider (Auth0, Supabase Auth, Clerk). OAuth handles the token flow; OIDC adds identity (who the user is).<br><br>
+      <strong>API Keys:</strong> For machine-to-machine. Simple, long-lived, should be treated like passwords. Hash them before storing.
+    </div>
+  </div>
+</div>
+
+<!-- ════ SYSTEMS ARCHITECTURE ════ -->
+<div class="section" id="systems">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-info">
+      <div class="section-title">Systems Architecture Patterns</div>
+      <div class="section-meta">
+        <span class="pill pill-time">3 Weeks</span>
+        <span class="pill pill-hard">🎯 Senior Engineer Territory</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-yellow">
+    <strong>Architecture is about trade-offs.</strong> There is no universally correct architecture. Every decision trades off something: consistency vs availability, simplicity vs flexibility, development speed vs operational complexity. Your job is to understand the trade-offs and choose appropriately for your constraints.
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">🏛️ Monolith vs Microservices — The Great Debate</div>
+    <div class="concept-body">
+      <strong>Monolith:</strong> All code deployed as one unit. Simple to develop, test, debug, and deploy. One codebase, one deployment. The right choice for most systems and most teams, especially early on.<br><br>
+      <strong>Microservices:</strong> Split into many small, independently deployed services. Each owns its own data, communicates over the network. Benefits: independent scaling, independent deployment, technology freedom per service, fault isolation. Costs: network overhead, distributed system complexity, operational burden, data consistency challenges.<br><br>
+      <strong>The trap:</strong> Companies adopt microservices too early chasing scalability they don't need yet, drowning in operational overhead. <em>Start with a well-structured monolith. Extract services when you have a concrete reason to.</em> Amazon, Netflix, Uber all started as monoliths.
+    </div>
+  </div>
+
+  <div class="diagram">
+<span class="comment">Monolith                    Microservices</span>
+<span class="comment">──────────────────          ─────────────────────────────────</span>
+
+<span class="box">┌──────────────────┐</span>         <span class="box">┌──────────┐</span>  <span class="box">┌──────────┐</span>  <span class="box">┌──────────┐</span>
+<span class="box">│  Users │ Orders  │</span>         <span class="box">│  User    │</span>  <span class="box">│  Order   │</span>  <span class="box">│ Payment  │</span>
+<span class="box">│  Auth  │ Payment │</span>         <span class="box">│  Service │</span>  <span class="box">│  Service │</span>  <span class="box">│  Service │</span>
+<span class="box">│       DB         │</span>         <span class="box">│  +DB     │</span>  <span class="box">│  +DB     │</span>  <span class="box">│  +DB     │</span>
+<span class="box">└──────────────────┘</span>         <span class="box">└────┬─────┘</span>  <span class="box">└────┬─────┘</span>  <span class="box">└────┬─────┘</span>
+          <span class="arrow">↓</span>                              <span class="arrow">└──────────┬──────────┘</span>
+<span class="highlight">Simple. Fast to build.</span>              <span class="label">Message bus / API gateway</span>
+<span class="highlight">One deploy. One debug.</span>         <span class="warn">Complex. Each service can fail.</span>
+<span class="highlight">Start here.</span>                    <span class="warn">Use when you have scale reasons.</span>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">📨 Message Queues &amp; Event-Driven Architecture</div>
+    <div class="concept-body">
+      Instead of Service A directly calling Service B (synchronous, tight coupling), A publishes an event to a queue and B consumes it when ready. Asynchronous, decoupled, resilient.<br><br>
+      <strong>Benefits:</strong> Services don't need to be available simultaneously. B can be down, A keeps publishing — B processes the backlog when it comes back. Natural load levelling (B processes at its own pace).<br><br>
+      <strong>Kafka:</strong> Distributed, durable event streaming. Retains messages for days/weeks. Multiple consumer groups can read the same stream independently. The choice for high-throughput event streams.<br>
+      <strong>RabbitMQ:</strong> Traditional message queue. Simpler to operate. Messages consumed and deleted. Better for task queues and RPC patterns.<br><br>
+      <strong>Event sourcing:</strong> Store state changes as an immutable log of events, not the current state. Complete audit trail, temporal queries, rebuild state at any point in time. Complex to implement — use only when the auditability is genuinely needed.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">⚡ Caching — Making Everything Faster</div>
+    <div class="concept-body">
+      Caching stores the result of expensive computations so they don't have to be repeated. The art is knowing what to cache, for how long, and how to invalidate it (Phil Karlton's "two hard problems in computer science").<br><br>
+      <strong>Redis:</strong> In-memory key-value store. Sub-millisecond reads. Use for: API response caches, session storage, rate limiting, pub/sub messaging, distributed locks, leaderboards.<br><br>
+      <strong>CDN (Content Delivery Network):</strong> Geographically distributed caches for static assets and cacheable API responses. Users get data from the nearest edge node — dramatically reduces latency globally.<br><br>
+      <strong>Cache strategies:</strong><br>
+      <em>Cache-aside (lazy loading):</em> Check cache → miss → query DB → populate cache → return. Most common.<br>
+      <em>Write-through:</em> Write to cache and DB simultaneously. Cache always consistent, extra write latency.<br>
+      <em>Write-behind:</em> Write to cache, async flush to DB. Fast writes, risk of data loss on crash.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">⚖️ Load Balancing &amp; Horizontal Scaling</div>
+    <div class="concept-body">
+      <strong>Vertical scaling:</strong> Bigger server. Simple. Has limits. Single point of failure.<br>
+      <strong>Horizontal scaling:</strong> More servers. Requires a load balancer to distribute requests across instances.<br><br>
+      <strong>Load balancing algorithms:</strong><br>
+      <em>Round robin:</em> Distribute requests in sequence. Simple, works if servers are equal.<br>
+      <em>Least connections:</em> Route to server with fewest active connections. Better for variable request durations.<br>
+      <em>IP hash / consistent hashing:</em> Same client always goes to same server. Used when session state lives on the server (though stateless design avoids this).<br><br>
+      <strong>Health checks:</strong> Load balancer periodically pings each server. Stops routing to unhealthy instances automatically.
+    </div>
+  </div>
+</div>
+
+<!-- ════ DISTRIBUTED SYSTEMS ════ -->
+<div class="section" id="distributed">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-info">
+      <div class="section-title">Distributed Systems</div>
+      <div class="section-meta">
+        <span class="pill pill-time">3–4 Weeks</span>
+        <span class="pill pill-hard">🏔️ The Deep End</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-red">
+    <strong>Networks are unreliable. Clocks drift. Processes crash. Disks fail.</strong> Distributed systems engineering is the discipline of building correct, reliable systems in the face of partial failures — where some components fail while others continue running. This is the hardest part of software engineering and the domain where senior/staff engineers differentiate themselves.
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">📐 The CAP Theorem</div>
+    <div class="concept-body">
+      A distributed system can provide at most two of three guarantees simultaneously during a network partition:<br><br>
+      <strong>Consistency:</strong> Every read sees the most recent write (or an error). All nodes see the same data at the same time.<br>
+      <strong>Availability:</strong> Every request receives a response (not necessarily the most recent data).<br>
+      <strong>Partition Tolerance:</strong> The system continues operating when network messages between nodes are lost or delayed.<br><br>
+      Since network partitions happen in any real distributed system, you always have P. The real choice is <strong>CP vs AP</strong>:<br>
+      <em>CP systems</em> (HBase, Zookeeper, etcd): Refuse to serve stale data during partitions. Consistent but potentially unavailable.<br>
+      <em>AP systems</em> (Cassandra, DynamoDB, CouchDB): Serve potentially stale data during partitions. Always available but eventually consistent.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🔄 Replication &amp; Consistency Models</div>
+    <div class="concept-body">
+      Replication copies data across multiple nodes for durability and read scalability.<br><br>
+      <strong>Single-leader (master-replica):</strong> One node accepts writes, replicates to followers. Followers serve reads. Failover when leader dies. Most common pattern (PostgreSQL streaming replication, MySQL replication).<br><br>
+      <strong>Multi-leader:</strong> Multiple nodes accept writes. Conflict resolution required — hard. Use case: multi-datacenter writes, offline-first apps.<br><br>
+      <strong>Leaderless (Dynamo-style):</strong> Any node accepts reads/writes. Quorum reads/writes: write to W nodes, read from R nodes, where W+R > N (total nodes) ensures at least one overlapping node has latest data. Cassandra uses this.<br><br>
+      <strong>Consistency levels (spectrum):</strong><br>
+      <em>Strong consistency:</em> Read always returns latest write. Expensive — requires coordination.<br>
+      <em>Read-after-write:</em> User always sees their own writes. Weaker guarantee, cheaper.<br>
+      <em>Eventual consistency:</em> All replicas will converge given no new updates. Most available, weakest guarantee.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🗂️ Partitioning (Sharding)</div>
+    <div class="concept-body">
+      When a single node can't hold all data, you partition (shard) it — split data across multiple nodes, each holding a subset.<br><br>
+      <strong>Range partitioning:</strong> Records with keys A-M on shard 1, N-Z on shard 2. Simple, supports range queries. Risk of hot spots if access isn't uniformly distributed.<br><br>
+      <strong>Hash partitioning:</strong> hash(key) % num_shards. Uniformly distributed, no hot spots. Range queries require hitting all shards.<br><br>
+      <strong>Consistent hashing:</strong> Nodes and keys placed on a ring. Adding/removing a node rebalances only adjacent data. Used by Cassandra, Amazon DynamoDB, CDNs. Minimises data movement on cluster change.<br><br>
+      <strong>The secondary index problem:</strong> Local secondary indexes are on each shard (efficient writes, scatter-gather reads). Global secondary indexes are distributed (efficient reads, expensive writes). You must choose.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🤝 Consensus — How Distributed Systems Agree</div>
+    <div class="concept-body">
+      Consensus is the problem of getting multiple nodes to agree on a value, even when some nodes fail or messages are lost. It's the hardest problem in distributed systems.<br><br>
+      <strong>Raft:</strong> The most understandable consensus algorithm. One leader elected by majority vote handles all writes. Log entries replicated to followers. If leader dies, new election. Used by etcd (Kubernetes' config store), CockroachDB, TiKV.<br><br>
+      <strong>Paxos:</strong> The original consensus algorithm. Notoriously difficult to understand and implement. Most systems use Raft instead.<br><br>
+      <strong>Two-Phase Commit (2PC):</strong> Distributed transaction protocol. Phase 1: coordinator asks all participants "can you commit?". Phase 2: if all say yes, commit; otherwise abort. Problem: if coordinator crashes after Phase 1, participants are blocked. Used in database distributed transactions.
+    </div>
+  </div>
+
+  <div class="concept red-left">
+    <div class="concept-title">💥 Failure Modes You Must Design For</div>
+    <div class="concept-body">
+      <strong>Byzantine faults:</strong> A node behaves maliciously or sends contradictory messages. Only relevant in adversarial environments (blockchain, interbank systems). Hard to defend against.<br><br>
+      <strong>Network partitions:</strong> Two groups of nodes that can't communicate with each other. Both groups think they're the majority. Without careful design, split-brain occurs — both elect a leader and accept writes, diverging.<br><br>
+      <strong>Clock skew:</strong> Clocks on different servers drift. You cannot use system time to order events in distributed systems. Use <em>logical clocks</em> (Lamport timestamps) or <em>vector clocks</em> to establish causal ordering.<br><br>
+      <strong>The idempotency requirement:</strong> In distributed systems, any request may be retried (network timeout doesn't mean the server didn't process it). Design all operations to be idempotent — executing them multiple times produces the same result as once. Use idempotency keys on API mutations.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Designing Data-Intensive Applications</div><div class="rc-type paid">Book — Essential</div></div>
+      <div class="rc-desc">Martin Kleppmann's masterwork. Chapters 5–9 on replication, partitioning, transactions, distributed system problems, and consistency are the definitive treatment of these topics. Read this more than once.</div>
+      <a href="https://dataintensive.net/" class="rc-link">dataintensive.net →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">MIT 6.824 — Distributed Systems</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">MIT's graduate distributed systems course, free online. Read MapReduce, GFS, Raft, Spanner, Zookeeper papers. Build distributed key-value storage in labs. The real thing.</div>
+      <a href="https://pdos.csail.mit.edu/6.824/" class="rc-link">pdos.csail.mit.edu →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Raft Visualisation</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Interactive animated visualisation of the Raft consensus algorithm. Watch leader elections and log replication happen in real time. Makes it immediately intuitive.</div>
+      <a href="https://raft.github.io/" class="rc-link">raft.github.io →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">The System Design Primer (GitHub)</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">220k+ star GitHub repo. Covers distributed systems concepts, scalability, availability, caching, databases, load balancing — the interview-focused version of DDIA.</div>
+      <a href="https://github.com/donnemartin/system-design-primer" class="rc-link">GitHub →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SYSTEM DESIGN ════ -->
+<div class="section" id="system-design">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-info">
+      <div class="section-title">System Design — Putting It All Together</div>
+      <div class="section-meta">
+        <span class="pill pill-time">Ongoing Practice</span>
+        <span class="pill pill-hard">🎯 Senior Interview Skill</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-green">
+    <strong>System design is synthesis.</strong> Everything in this guide — data structures, databases, caching, distributed systems, API design — is context for this section. System design interviews test whether you can make sound architectural decisions under ambiguity, communicate trade-offs clearly, and reason about scale. There is no single correct answer. There are better and worse-reasoned answers.
+  </div>
+
+  <div class="concept accent-left">
+    <div class="concept-title">📋 The System Design Interview Framework</div>
+    <div class="concept-body">
+      Follow this structure for any design question — "Design Twitter", "Design YouTube", "Design a URL shortener":<br><br>
+      <strong>1. Clarify requirements (5 min):</strong> Functional requirements (what does the system do?). Non-functional requirements (scale, latency, consistency, availability). Ask before assuming.<br><br>
+      <strong>2. Estimate scale (3 min):</strong> Back-of-envelope calculations. How many users? Requests/second? Data size? Storage needed? These numbers determine your architectural choices.<br><br>
+      <strong>3. High-level design (10 min):</strong> Draw the major components — clients, API gateway, services, databases, caches, queues. Don't go deep yet.<br><br>
+      <strong>4. Deep-dive on critical components (15 min):</strong> The interviewer will guide you — usually the hardest part. Database schema, API design, the tricky algorithm, the bottleneck.<br><br>
+      <strong>5. Identify bottlenecks &amp; trade-offs (5 min):</strong> Where does this design break? What would you improve with more time? Single points of failure?
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🔢 Back-of-Envelope Estimation</div>
+    <div class="concept-body">Know these numbers to do quick estimation:</div>
+    <div class="code-block">
+<span class="comment">Latency numbers every engineer should know (2025 approximate)</span>
+<span class="val">L1 cache reference</span>            <span class="num">0.5 ns</span>
+<span class="val">Main memory reference</span>          <span class="num">100 ns</span>
+<span class="val">SSD random read</span>               <span class="num">100 μs</span>   <span class="comment">(0.1 ms)</span>
+<span class="val">HDD seek</span>                       <span class="num">10 ms</span>
+<span class="val">Network: same region</span>           <span class="num">1 ms</span>
+<span class="val">Network: cross-continent</span>       <span class="num">100 ms</span>
+<span class="val">Redis read</span>                     <span class="num">< 1 ms</span>
+<span class="val">PostgreSQL simple query</span>        <span class="num">1–10 ms</span>
+
+<span class="comment">Useful approximations for scale estimation</span>
+<span class="val">1M requests/day</span>  = <span class="num">~12 requests/second</span>
+<span class="val">1B requests/day</span>  = <span class="num">~12,000 requests/second</span>
+<span class="val">1 TB</span>            = <span class="num">10^12 bytes</span>
+<span class="val">Tweet (280 chars)</span> ≈ <span class="num">500 bytes</span>
+<span class="val">Photo (compressed)</span> ≈ <span class="num">200 KB</span>
+<span class="val">Video (1 min, 1080p)</span> ≈ <span class="num">150 MB</span>
+
+<span class="comment">Twitter at scale: 500M tweets/day</span>
+<span class="val">Write QPS</span>: <span class="num">500M / 86400 ≈ 6,000/s</span>
+<span class="val">Read QPS</span>: <span class="num">~100× write = 600,000/s</span>  <span class="comment">(read-heavy)</span>
+<span class="val">Storage</span>: <span class="num">6,000 × 500 bytes = 3 MB/s = ~10 TB/year</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">📐 Worked Example: Design a URL Shortener (bit.ly)</div>
+    <div class="concept-body">
+      <strong>Requirements:</strong> Create short URLs. Redirect to original. Analytics (click counts). 100M new URLs/day. Reads 10:1 write ratio.<br><br>
+      <strong>Scale estimation:</strong> 100M URLs/day = ~1,200 writes/sec. 12,000 reads/sec. Each URL ~500 bytes. 5 years = ~180B URLs = 90 TB storage.<br><br>
+      <strong>Core algorithm:</strong> Generate a unique 7-character alphanumeric code (62⁷ ≈ 3.5 trillion combinations). Options: hash the long URL (risk of collision) or use auto-increment ID converted to base-62. Prefer base-62 for uniqueness guarantee.<br><br>
+      <strong>Database:</strong> Schema: <code>(short_code, long_url, user_id, created_at, expires_at)</code>. Index on <code>short_code</code>. At 90TB, needs sharding — partition by short_code hash. Or use DynamoDB (managed, scales automatically).<br><br>
+      <strong>Caching:</strong> 20% of URLs drive 80% of traffic (Pareto). Cache popular mappings in Redis. Cache-aside pattern. TTL = 24 hours.<br><br>
+      <strong>Redirection:</strong> Return HTTP 301 (permanent, browser caches — reduces server load) or 302 (temporary, every request hits server — better for analytics). Trade-off: 302 if you need accurate click counts.<br><br>
+      <strong>Bottlenecks:</strong> Write path (ID generation must be unique across shards — use Snowflake-style IDs). Single point of failure on Redis — use Redis Cluster with replicas.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🎯 The Canonical Design Questions to Master</div>
+    <div class="concept-body">
+      These 10 designs cover most of the patterns that appear in system design interviews. Understand each deeply — the underlying patterns transfer to novel problems.<br><br>
+      <strong>Storage/Data:</strong> Design a key-value store. Design a distributed cache (Redis). Design a distributed file system (S3).<br><br>
+      <strong>Communication:</strong> Design a notification system. Design a rate limiter. Design a chat system (WhatsApp).<br><br>
+      <strong>Social/Content:</strong> Design Twitter's timeline. Design YouTube. Design a news feed (Facebook).<br><br>
+      <strong>Infrastructure:</strong> Design a URL shortener. Design a web crawler. Design a distributed job scheduler.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">System Design Interview Vol 1 &amp; 2 (Alex Xu)</div><div class="rc-type paid">Books ~£25 each</div></div>
+      <div class="rc-desc">The definitive system design interview preparation books. Each chapter designs a real system end-to-end with clear diagrams and trade-off analysis. Read both volumes.</div>
+      <a href="https://www.amazon.co.uk/System-Design-Interview-insiders-Second/dp/B08CMF2CQF" class="rc-link">Amazon UK →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">ByteByteGo (Alex Xu)</div><div class="rc-type freemium">Free + Paid</div></div>
+      <div class="rc-desc">Alex Xu's newsletter and YouTube. Short, beautifully illustrated system design explainers. Free YouTube is excellent — newsletter is worth subscribing to.</div>
+      <a href="https://bytebytego.com/" class="rc-link">bytebytego.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Excalidraw</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Browser-based whiteboard for drawing architecture diagrams. Practice drawing system designs here — fluency with diagrams is part of the interview skill.</div>
+      <a href="https://excalidraw.com/" class="rc-link">excalidraw.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">High Scalability Blog</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Real architecture write-ups from companies like Twitter, Instagram, Dropbox. See how actual systems are designed at scale. Invaluable for interview credibility.</div>
+      <a href="http://highscalability.com/" class="rc-link">highscalability.com →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ALL RESOURCES ════ -->
+<div class="section" id="resources">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-info">
+      <div class="section-title">Full Resource List &amp; Learning Order</div>
+      <div class="section-meta"><span class="pill pill-level">Curated</span></div>
+    </div>
+  </div>
+
+  <div class="callout callout-yellow">
+    <strong>Recommended sequence for your background (some coding experience):</strong><br>
+    1. CS50 (2–3 weeks) — fills gaps and builds solid foundations<br>
+    2. Neetcode 150 — work through systematically, 1–2 problems/day (6–8 weeks)<br>
+    3. Clean Code + Refactoring.Guru (2 weeks alongside coding practice)<br>
+    4. Build something real — a REST API with a database (2–3 weeks)<br>
+    5. Use The Index, Luke + PostgreSQL docs (1 week)<br>
+    6. System Design Primer on GitHub (2 weeks)<br>
+    7. Designing Data-Intensive Applications — read cover to cover (4–6 weeks)<br>
+    8. System Design Interview Vol 1 — practice 2 designs per week<br>
+    9. MIT 6.824 papers (ongoing, read 1 per week)
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">roadmap.sh/backend</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Community-maintained backend engineering roadmap. Visual skills tree, links to resources at each node. Use as a checklist alongside this guide.</div>
+      <a href="https://roadmap.sh/backend" class="rc-link">roadmap.sh →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Designing Data-Intensive Applications</div><div class="rc-type paid">Book — #1 Priority</div></div>
+      <div class="rc-desc">The single most important book for a software engineer who wants to build systems. Covers databases, distributed systems, stream processing. Read it more than once at different stages of your career.</div>
+      <a href="https://dataintensive.net/" class="rc-link">dataintensive.net →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Martin Fowler's Blog</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">The canonical reference for software architecture patterns — microservices, event sourcing, CQRS, saga pattern, strangler fig. Any architecture term you encounter is explained here.</div>
+      <a href="https://martinfowler.com/" class="rc-link">martinfowler.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Papers We Love</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Computer science papers curated for engineers. MapReduce, Dynamo, Bigtable, Raft, Spanner — reading the original papers on systems you use is a superpower.</div>
+      <a href="https://paperswelove.org/" class="rc-link">paperswelove.org →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">The Pragmatic Programmer</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">Hunt & Thomas' career-defining book on software craftsmanship. DRY principle, tracer bullets, broken windows, programmer tooling. Philosophy as much as technique.</div>
+      <a href="https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" class="rc-link">pragprog.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Grokking the System Design Interview</div><div class="rc-type paid">~£25/mo Educative</div></div>
+      <div class="rc-desc">Structured system design interview prep on Educative.io. Covers 15 real designs. Good supplement to Alex Xu's books with interactive components.</div>
+      <a href="https://www.educative.io/courses/grokking-the-system-design-interview" class="rc-link">educative.io →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Primeagen — Systems Programming YouTube</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">ThePrimeagen's channel covers Rust, algorithms, performance, and engineering culture. Entertaining, technically deep. Complement to more formal resources.</div>
+      <a href="https://www.youtube.com/@ThePrimeagen" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Hussein Nasser — Backend Engineering</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">YouTube channel with deep dives on databases, networking, protocols, and system design. Excellent on PostgreSQL internals, Kafka, and backend engineering concepts.</div>
+      <a href="https://www.youtube.com/@hnasr" class="rc-link">YouTube →</a>
+    </div>
+  </div>
+
+  <div class="callout callout-blue" style="margin-top:28px">
+    <strong>How this track connects to Cloud/DevOps and AI/ML.</strong> Software engineering is the foundation beneath both other tracks. The systems architecture patterns (caching, message queues, load balancing, databases) are exactly what you configure in the Cloud/DevOps track. The distributed systems theory explains how Kubernetes works, how data pipelines scale, and how ML model serving handles load. Learn this track alongside the others — the cross-pollination is where the deepest understanding lives.
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+const onScroll = () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 90) current = s.id;
+  });
+  navItems.forEach(n => {
+    n.classList.toggle('active', n.getAttribute('href') === '#' + current);
+  });
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>

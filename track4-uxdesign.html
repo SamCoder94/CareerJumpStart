@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track 4 — UX & Product Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fefaf5;--s1:#ffffff;--s2:#fdf6ec;--border:#e8ddd0;
+  --text:#1a1209;--muted:#8a7a68;--accent:#c2410c;--accent2:#9a3412;
+  --blue:#1d4ed8;--green:#15803d;--purple:#7c3aed;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;line-height:1.6;}
+
+.hero{padding:70px 40px 50px;max-width:960px;margin:0 auto;border-bottom:1px solid var(--border);}
+.track-label{font-family:'Plus Jakarta Sans',monospace;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;}
+h1{font-family:'Fraunces',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-2px;line-height:1.0;margin-bottom:16px;color:var(--text);}
+h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:580px;margin-bottom:30px;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.stat-val{font-size:1.5rem;font-weight:800;color:var(--accent);}
+.stat-label{font-size:0.75rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600;}
+
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(254,250,245,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;}
+.nav-inner{max-width:960px;margin:0 auto;display:flex;gap:0;overflow-x:auto;}
+.nav-item{padding:14px 18px;font-size:0.82rem;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;text-decoration:none;}
+.nav-item:hover,.nav-item.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+.main{max-width:960px;margin:0 auto;padding:0 40px 80px;}
+.section{padding:50px 0;border-bottom:1px solid var(--border);}
+.section:last-child{border-bottom:none;}
+.section-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:32px;}
+.section-num{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-top:10px;min-width:40px;}
+.section-title{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:700;letter-spacing:-1px;margin-bottom:8px;line-height:1.1;}
+.section-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.pill{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;}
+.pill-time{color:var(--accent);background:rgba(194,65,12,0.1);border:1px solid rgba(194,65,12,0.2);}
+.pill-level{color:var(--blue);background:rgba(29,78,216,0.1);border:1px solid rgba(29,78,216,0.2);}
+
+.concept{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:16px;}
+.concept-title{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px;color:var(--text);}
+.concept-body{font-size:0.88rem;color:var(--muted);line-height:1.8;}
+.concept-body strong{color:var(--text);font-weight:700;}
+
+.roadmap{display:flex;flex-direction:column;}
+.rm-phase{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);}
+.rm-phase:last-child{border-bottom:none;}
+.rm-left{display:flex;flex-direction:column;align-items:center;min-width:24px;}
+.rm-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:4px;flex-shrink:0;}
+.rm-line{width:2px;flex:1;background:var(--border);margin:4px 0;}
+.rm-content{flex:1;}
+.rm-phase-label{font-size:9px;font-weight:700;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:4px;}
+.rm-phase-title{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;margin-bottom:8px;}
+.rm-topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+.topic-tag{font-size:0.75rem;padding:4px 12px;border-radius:20px;background:var(--s2);border:1px solid var(--border);color:var(--muted);font-weight:600;}
+.rm-note{font-size:0.8rem;color:var(--muted);font-style:italic;}
+
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px;}
+.resource-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:all 0.2s;}
+.resource-card:hover{border-color:var(--accent);box-shadow:0 4px 20px rgba(194,65,12,0.1);}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.rc-name{font-size:0.9rem;font-weight:700;}
+.rc-type{font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;}
+.free{background:rgba(21,128,61,0.1);color:var(--green);border:1px solid rgba(21,128,61,0.2);}
+.paid{background:rgba(194,65,12,0.1);color:var(--accent);border:1px solid rgba(194,65,12,0.2);}
+.freemium{background:rgba(124,58,237,0.1);color:var(--purple);border:1px solid rgba(124,58,237,0.2);}
+.rc-desc{font-size:0.78rem;color:var(--muted);line-height:1.6;}
+.rc-link{font-size:0.78rem;font-weight:700;color:var(--accent);text-decoration:none;}
+.rc-link:hover{text-decoration:underline;}
+
+.tip-box{background:rgba(194,65,12,0.05);border:1px solid rgba(194,65,12,0.2);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 20px;margin:16px 0;font-size:0.85rem;color:var(--muted);line-height:1.7;}
+.tip-box strong{color:var(--accent);}
+
+.process-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0;}
+.process-step{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+.step-num{font-size:0.7rem;font-weight:700;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.step-name{font-family:'Fraunces',serif;font-size:0.95rem;font-weight:600;margin-bottom:4px;}
+.step-desc{font-size:0.75rem;color:var(--muted);line-height:1.5;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+@media(max-width:600px){.two-col{grid-template-columns:1fr;}.process-steps{grid-template-columns:1fr 1fr;}.hero{padding:50px 20px 40px;}.main{padding:0 20px 60px;}.sticky-nav{padding:0 20px;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="track-label">Track 04</div>
+  <h1>UX &amp; <em>Product Design</em></h1>
+  <p class="hero-sub">From understanding users to shipping products — research, interaction design, prototyping, product thinking, and design systems.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">5</span><br><span class="stat-label">Phases</span></div>&nbsp;&nbsp;
+    <div class="stat"><span class="stat-val">2–3 Mo</span><br><span class="stat-label">To Portfolio-Ready</span></div>&nbsp;&nbsp;
+    <div class="stat"><span class="stat-val">GROWING</span><br><span class="stat-label">Demand</span></div>
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a class="nav-item" href="#roadmap">Roadmap</a>
+    <a class="nav-item" href="#fundamentals">UX Fundamentals</a>
+    <a class="nav-item" href="#research">User Research</a>
+    <a class="nav-item" href="#design">Visual &amp; UI Design</a>
+    <a class="nav-item" href="#product">Product Thinking</a>
+    <a class="nav-item" href="#resources">Resources</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div class="section-info">
+      <div class="section-title">Roadmap</div>
+      <div class="section-meta"><span class="pill pill-time">2–3 Months</span><span class="pill pill-level">No Prior Design Needed</span></div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Two distinct roles:</strong> A <em>UX Designer</em> focuses on user research, information architecture, and interaction flows. A <em>UI Designer</em> focuses on visual design — colour, typography, components. A <em>Product Designer</em> does both + understands the business. Modern product design roles expect all three. Figma is the industry-standard tool — you need to know it.</div>
+
+  <div class="roadmap">
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 1 — 1–2 Weeks</div>
+        <div class="rm-phase-title">UX Foundations &amp; the Design Process</div>
+        <div class="rm-topics"><span class="topic-tag">Design thinking</span><span class="topic-tag">User-centred design</span><span class="topic-tag">UX vs UI distinction</span><span class="topic-tag">Heuristics</span></div>
+        <div class="rm-note">Understand what good design is and why it matters before touching any tool.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 2 — 2 Weeks</div>
+        <div class="rm-phase-title">User Research</div>
+        <div class="rm-topics"><span class="topic-tag">User interviews</span><span class="topic-tag">Usability testing</span><span class="topic-tag">Personas</span><span class="topic-tag">Journey maps</span><span class="topic-tag">Surveys</span></div>
+        <div class="rm-note">Design without research is just guessing. Even 5 user interviews reveal 80% of your problems.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 3 — 3 Weeks</div>
+        <div class="rm-phase-title">Visual Design &amp; Figma</div>
+        <div class="rm-topics"><span class="topic-tag">Figma basics</span><span class="topic-tag">Typography</span><span class="topic-tag">Colour theory</span><span class="topic-tag">Spacing &amp; layout</span><span class="topic-tag">Components &amp; design systems</span><span class="topic-tag">Prototyping</span></div>
+        <div class="rm-note">Figma is the tool. Everything from wireframes to polished interactive prototypes lives here.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 4 — 2 Weeks</div>
+        <div class="rm-phase-title">Product Thinking</div>
+        <div class="rm-topics"><span class="topic-tag">Product strategy</span><span class="topic-tag">Jobs-to-be-done</span><span class="topic-tag">Metrics &amp; KPIs</span><span class="topic-tag">Prioritisation frameworks</span><span class="topic-tag">Working with engineers</span></div>
+        <div class="rm-note">Great designers understand the business problem, not just the design problem.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 5 — Ongoing</div>
+        <div class="rm-phase-title">Portfolio Projects</div>
+        <div class="rm-topics"><span class="topic-tag">Case studies</span><span class="topic-tag">Redesign challenges</span><span class="topic-tag">Real client work</span><span class="topic-tag">Dribbble / Behance</span></div>
+        <div class="rm-note">In design, your portfolio is your CV. Document your process — research → ideation → iteration → outcome.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="fundamentals">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <div class="section-title">UX Fundamentals</div>
+      <div class="section-meta"><span class="pill pill-time">1–2 Weeks</span></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🎯 The Design Thinking Process</div>
+    <div class="concept-body">Design thinking is a structured approach to solving problems by deeply understanding users. It's iterative — you cycle through these phases repeatedly, not linearly.</div>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-name">Empathise</div>
+      <div class="step-desc">Research your users. Interviews, observation, surveys. Understand their goals, frustrations, context.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-name">Define</div>
+      <div class="step-desc">Synthesise research into a clear problem statement. "How might we...?" questions.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-name">Ideate</div>
+      <div class="step-desc">Generate many ideas. Sketching, brainstorming, crazy 8s. Quantity before quality.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-name">Prototype</div>
+      <div class="step-desc">Build fast, low-fidelity representations of your best ideas. Paper, Figma wireframes.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-name">Test</div>
+      <div class="step-desc">Put prototypes in front of real users. Watch them struggle. Learn. Iterate.</div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">📏 Nielsen's 10 Usability Heuristics</div>
+    <div class="concept-body">
+      These are the classic principles of good UX, published in 1994 and still perfectly applicable. Use them to evaluate any interface.<br><br>
+      <strong>1. Visibility of system status</strong> — Always keep users informed about what's happening (loading states, progress bars).<br>
+      <strong>2. Match between system and real world</strong> — Use language and concepts familiar to the user, not internal jargon.<br>
+      <strong>3. User control and freedom</strong> — Always provide an "undo" or "back" path. Users make mistakes.<br>
+      <strong>4. Consistency and standards</strong> — Follow platform conventions. Don't reinvent the save button.<br>
+      <strong>5. Error prevention</strong> — Design so errors are hard to make (confirm before delete, disable unavailable options).<br>
+      <strong>6. Recognition over recall</strong> — Show options rather than expecting users to remember them. Menus, not command lines.<br>
+      <strong>7. Flexibility and efficiency</strong> — Shortcuts for expert users, guided flows for novices.<br>
+      <strong>8. Aesthetic and minimalist design</strong> — Every element that isn't serving the user is working against them.<br>
+      <strong>9. Help recognise and recover from errors</strong> — Error messages in plain language with a solution.<br>
+      <strong>10. Help and documentation</strong> — Good design shouldn't need a manual, but provide one anyway.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Google's UX Design Certificate</div><div class="rc-type paid">~£30/mo Coursera</div></div>
+      <div class="rc-desc">The most comprehensive structured UX beginner programme. Covers the full process, Figma, portfolio projects. 6 months at 10hrs/week.</div>
+      <a href="https://www.coursera.org/google-certificates/ux-design-certificate" class="rc-link">Coursera →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Don't Make Me Think (book)</div><div class="rc-type paid">Book £15</div></div>
+      <div class="rc-desc">Steve Krug's classic — the clearest, most practical book on web usability ever written. Read in a day, remember forever.</div>
+      <a href="https://www.amazon.co.uk/Dont-Make-Think-Revisited-Usability/dp/0321965515" class="rc-link">Amazon UK →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Nielsen Norman Group Articles</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">The gold standard of UX research and writing. 1,000+ free articles on every UX topic. Start with "UX 101".</div>
+      <a href="https://www.nngroup.com/articles/" class="rc-link">nngroup.com →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="research">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <div class="section-title">User Research</div>
+      <div class="section-meta"><span class="pill pill-time">2 Weeks</span></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🎤 User Interviews — The Most Valuable Research Method</div>
+    <div class="concept-body">
+      <strong>The goal:</strong> Understand users' existing behaviours, mental models, and pain points. Not to validate your ideas (that's testing).<br><br>
+      <strong>Key rules:</strong><br>
+      — Ask about behaviour, not hypotheticals. "Tell me about the last time you booked a flight" not "Would you use a feature that..."<br>
+      — Never ask leading questions: "Don't you find it frustrating when X?" is not a real question.<br>
+      — Follow interesting threads. Your interview guide is a starting point, not a script.<br>
+      — 5 interviews will reveal ~85% of usability issues. You don't need 50.<br><br>
+      <strong>After interviews:</strong> Affinity mapping — write each insight on a sticky note (Figjam/Miro), cluster them into themes. Themes become the problems you design to solve.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title">🗺️ User Journey Maps</div>
+      <div class="concept-body">Visualise the end-to-end experience of a user completing a goal — every step, their emotions at each stage, pain points, and opportunities for improvement. Forces you to think across the whole experience, not just the screen in front of you.</div>
+    </div>
+    <div class="concept">
+      <div class="concept-title">🧪 Usability Testing</div>
+      <div class="concept-body">Give real users specific tasks to complete in your prototype. Watch — don't help. Where do they get stuck, confused, or make mistakes? Even a corridor test with 5 colleagues beats no testing. Remote testing tools: Maze, UserTesting, Lookback.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="design">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-info">
+      <div class="section-title">Visual Design &amp; Figma</div>
+      <div class="section-meta"><span class="pill pill-time">3 Weeks</span></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">✏️ The Four Core Design Principles (C.R.A.P.)</div>
+    <div class="concept-body">
+      Robin Williams' framework — intentionally named to be memorable.<br><br>
+      <strong>Contrast:</strong> Make different things look different. Create visual hierarchy — the most important element should be the most visually dominant. Use contrast in size, weight, colour, and space.<br><br>
+      <strong>Repetition:</strong> Repeat visual elements throughout your design — same fonts, colours, button styles. Creates consistency and feels intentional.<br><br>
+      <strong>Alignment:</strong> Every element should have a visual connection to something else. Nothing should be placed arbitrarily. Grids exist for this reason.<br><br>
+      <strong>Proximity:</strong> Group related items together. Separate unrelated items. White space is not wasted space — it's active communication.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🎨 Figma — What You Need to Learn</div>
+    <div class="concept-body">
+      <strong>Frames &amp; Auto Layout:</strong> The foundation of responsive component design. Auto layout makes components resize and reflow correctly — essential for design systems.<br><br>
+      <strong>Components &amp; variants:</strong> Define a button once, use it everywhere. Variants let you define all states (default, hover, disabled, loading) in one place. This is how real design systems work.<br><br>
+      <strong>Prototyping:</strong> Link frames together to create interactive flows. Simulate navigation, hover states, transitions — enough to test with real users without writing code.<br><br>
+      <strong>Design tokens:</strong> Colours, spacing, typography defined as variables. Change your brand colour in one place, it updates everywhere. Critical for large design systems.
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Study real design systems:</strong> Apple Human Interface Guidelines, Google Material Design 3, and Atlassian Design System are all public. Study how they structure components, document decisions, and handle edge cases. Then try building your own simple design system in Figma.</div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Figma's Official Learning Resources</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Figma's own YouTube channel and course platform. "Figma for Beginners" 4-part series is the ideal starting point.</div>
+      <a href="https://www.figma.com/resources/learn-design/" class="rc-link">figma.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Refactoring UI (book)</div><div class="rc-type paid">£60 but worth it</div></div>
+      <div class="rc-desc">By the Tailwind CSS creators. Teaches practical visual design for developers and beginners. Before/after examples. Incredibly actionable.</div>
+      <a href="https://www.refactoringui.com/" class="rc-link">refactoringui.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Mobbin</div><div class="rc-type freemium">Free + Paid</div></div>
+      <div class="rc-desc">Library of real iOS and Android app screenshots. Best inspiration source for UI patterns — see how top apps handle every screen type.</div>
+      <a href="https://mobbin.com/" class="rc-link">mobbin.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Laws of UX</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Collection of design principles grounded in psychology — Fitts's Law, Hick's Law, Miller's Law. Beautiful website, each principle explained simply.</div>
+      <a href="https://lawsofux.com/" class="rc-link">lawsofux.com →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="product">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-info">
+      <div class="section-title">Product Thinking</div>
+      <div class="section-meta"><span class="pill pill-time">2 Weeks</span><span class="pill pill-level">Differentiator</span></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">💡 Jobs to Be Done Theory</div>
+    <div class="concept-body">
+      People don't buy products — they hire them to do a job. When someone "hires" a milkshake on their morning commute, the job is "keep me occupied and full until lunchtime" — not "satisfy my craving for something sweet." Understanding the real job changes what you build.<br><br>
+      <strong>Format:</strong> "When [situation], I want to [motivation], so I can [outcome]."<br>
+      Example: "When I'm travelling for work, I want to find a good restaurant nearby, so I can have a business lunch that impresses my client."<br><br>
+      Identifying the real job prevents you from solving the wrong problem brilliantly.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title">📊 North Star Metrics</div>
+      <div class="concept-body">Every product team needs one metric that captures the core value delivered to users. Airbnb: nights booked. Spotify: time spent listening. Facebook: daily active users.<br><br>Design decisions should be evaluated against this metric — not vanity metrics like page views or downloads.</div>
+    </div>
+    <div class="concept">
+      <div class="concept-title">🔺 Prioritisation</div>
+      <div class="concept-body">You can't build everything. Common frameworks:<br><br><strong>RICE:</strong> Reach × Impact × Confidence ÷ Effort. Gives each feature a score for comparison.<br><br><strong>MoSCoW:</strong> Must have / Should have / Could have / Won't have. Simple team alignment tool.</div>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Lenny's Newsletter</div><div class="rc-type freemium">Free + Paid</div></div>
+      <div class="rc-desc">The best product management and design newsletter. Deep-dives on metrics, strategy, and how top product teams work.</div>
+      <a href="https://www.lennysnewsletter.com/" class="rc-link">lennysnewsletter.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Inspired (Marty Cagan)</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">The product management Bible. Covers how great product teams at top tech companies actually work. Essential reading for any product designer.</div>
+      <a href="https://www.amazon.co.uk/INSPIRED-Create-Tech-Products-Customers/dp/1119387507" class="rc-link">Amazon UK →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Uxcel</div><div class="rc-type freemium">Free + Paid</div></div>
+      <div class="rc-desc">Interactive UX skill assessments and courses. Gamified, bite-sized. Good for identifying and filling gaps in your UX knowledge.</div>
+      <a href="https://uxcel.com/" class="rc-link">uxcel.com →</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) current = s.id; });
+  navItems.forEach(n => { n.classList.toggle('active', n.getAttribute('href') === '#'+current); });
+});
+</script>
+</body>
+</html>

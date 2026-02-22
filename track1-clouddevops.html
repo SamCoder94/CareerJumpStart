@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track 1 — Cloud & DevOps</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050810;--s1:#0b0f1e;--s2:#111827;--border:#1e293b;
+  --text:#e2e8f0;--muted:#64748b;--accent:#38bdf8;--accent2:#0ea5e9;
+  --green:#4ade80;--yellow:#fbbf24;--red:#f87171;--purple:#a78bfa;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Barlow',sans-serif;font-size:16px;line-height:1.6;
+  background-image:radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56,189,248,0.12), transparent);
+}
+
+/* HEADER */
+.hero{
+  padding:70px 40px 50px;max-width:960px;margin:0 auto;
+  border-bottom:1px solid var(--border);
+}
+.track-label{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;
+  color:var(--accent);letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.track-label::before{content:'';width:24px;height:1px;background:var(--accent);}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:16px;}
+h1 em{font-style:normal;color:var(--accent);}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:580px;margin-bottom:30px;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;gap:2px;}
+.stat-val{font-size:1.5rem;font-weight:800;color:var(--accent);}
+.stat-label{font-size:0.75rem;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:1px;}
+
+/* NAV */
+.sticky-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(5,8,16,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+}
+.nav-inner{max-width:960px;margin:0 auto;display:flex;gap:0;overflow-x:auto;}
+.nav-item{
+  padding:14px 20px;font-size:0.82rem;font-weight:700;
+  color:var(--muted);cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:all 0.2s;
+  text-decoration:none;letter-spacing:0.3px;
+}
+.nav-item:hover{color:var(--text);border-bottom-color:var(--border);}
+.nav-item.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* LAYOUT */
+.main{max-width:960px;margin:0 auto;padding:0 40px 80px;}
+
+/* SECTION */
+.section{padding:50px 0;border-bottom:1px solid var(--border);}
+.section:last-child{border-bottom:none;}
+.section-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:32px;}
+.section-num{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);
+  letter-spacing:2px;margin-top:6px;min-width:40px;
+}
+.section-info{}
+.section-title{font-size:1.7rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;}
+.section-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+.pill{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;
+  border-radius:2px;letter-spacing:1px;text-transform:uppercase;
+}
+.pill-time{background:rgba(56,189,248,0.1);color:var(--accent);border:1px solid rgba(56,189,248,0.2);}
+.pill-level{background:rgba(74,222,128,0.1);color:var(--green);border:1px solid rgba(74,222,128,0.2);}
+.pill-hot{background:rgba(251,191,36,0.1);color:var(--yellow);border:1px solid rgba(251,191,36,0.2);}
+
+/* CONCEPT BLOCKS */
+.concept{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:8px;padding:24px;margin-bottom:16px;
+}
+.concept-title{
+  font-size:1rem;font-weight:800;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.concept-icon{font-size:1.1rem;}
+.concept-body{font-size:0.88rem;color:#94a3b8;line-height:1.7;}
+.concept-body strong{color:var(--text);}
+
+/* CODE BLOCK */
+.code-block{
+  background:#020408;border:1px solid var(--border);border-radius:6px;
+  padding:18px 20px;margin:12px 0;overflow-x:auto;
+  font-family:'IBM Plex Mono',monospace;font-size:0.78rem;line-height:1.7;
+  color:#7dd3fc;
+}
+.code-block .comment{color:#334155;font-style:italic;}
+.code-block .key{color:#a78bfa;}
+.code-block .val{color:#4ade80;}
+.code-block .cmd{color:#fbbf24;}
+
+/* ROADMAP */
+.roadmap{display:flex;flex-direction:column;gap:0;margin-bottom:20px;}
+.rm-phase{
+  display:flex;gap:20px;
+  padding:20px 0;border-bottom:1px solid var(--border);
+}
+.rm-phase:last-child{border-bottom:none;}
+.rm-left{display:flex;flex-direction:column;align-items:center;gap:0;min-width:24px;}
+.rm-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);
+  border:2px solid var(--bg);outline:1px solid var(--accent);
+  margin-top:5px;flex-shrink:0;
+}
+.rm-line{width:1px;flex:1;background:var(--border);margin:4px 0;}
+.rm-content{flex:1;}
+.rm-phase-label{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;
+}
+.rm-phase-title{font-size:1rem;font-weight:700;margin-bottom:8px;}
+.rm-topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.topic-tag{
+  font-size:0.75rem;padding:3px 10px;border-radius:3px;
+  background:var(--s2);border:1px solid var(--border);color:var(--muted);
+}
+.rm-note{font-size:0.8rem;color:var(--muted);font-style:italic;}
+
+/* RESOURCES */
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px;}
+.resource-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:6px;
+  padding:16px;display:flex;flex-direction:column;gap:8px;
+  transition:border-color 0.2s;
+}
+.resource-card:hover{border-color:var(--accent);}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.rc-name{font-size:0.9rem;font-weight:700;}
+.rc-type{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;padding:2px 7px;
+  border-radius:2px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;
+}
+.free{background:rgba(74,222,128,0.1);color:var(--green);border:1px solid rgba(74,222,128,0.2);}
+.paid{background:rgba(251,191,36,0.1);color:var(--yellow);border:1px solid rgba(251,191,36,0.2);}
+.freemium{background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.2);}
+.rc-desc{font-size:0.78rem;color:var(--muted);line-height:1.5;}
+.rc-link{
+  font-family:'IBM Plex Mono',monospace;font-size:0.75rem;
+  color:var(--accent);text-decoration:none;
+}
+.rc-link:hover{text-decoration:underline;}
+
+/* TIPS */
+.tip-box{
+  background:rgba(56,189,248,0.05);border:1px solid rgba(56,189,248,0.2);
+  border-left:3px solid var(--accent);border-radius:0 6px 6px 0;
+  padding:14px 18px;margin:16px 0;font-size:0.85rem;color:#94a3b8;line-height:1.6;
+}
+.tip-box strong{color:var(--accent);}
+
+.warning-box{
+  background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.2);
+  border-left:3px solid var(--yellow);border-radius:0 6px 6px 0;
+  padding:14px 18px;margin:16px 0;font-size:0.85rem;color:#94a3b8;line-height:1.6;
+}
+.warning-box strong{color:var(--yellow);}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+@media(max-width:600px){.two-col{grid-template-columns:1fr;}.hero-stats{gap:20px;}.hero{padding:50px 20px 40px;}.main{padding:0 20px 60px;}.sticky-nav{padding:0 20px;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="track-label">Track 01</div>
+  <h1>Cloud &amp; <em>DevOps</em></h1>
+  <p class="hero-sub">Docker, containers, Kubernetes, CI/CD pipelines, and cloud infrastructure — from zero to job-ready. This is your priority track, so it goes deep.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">6</span><span class="stat-label">Phases</span></div>
+    <div class="stat"><span class="stat-val">3–5</span><span class="stat-label">Months Full Path</span></div>
+    <div class="stat"><span class="stat-val">~10hrs</span><span class="stat-label">Per Week Recommended</span></div>
+    <div class="stat"><span class="stat-val">HIGH</span><span class="stat-label">Job Demand</span></div>
+  </div>
+</div>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a class="nav-item" href="#roadmap">Roadmap</a>
+    <a class="nav-item" href="#linux">Linux &amp; Networking</a>
+    <a class="nav-item" href="#docker">Docker</a>
+    <a class="nav-item" href="#kubernetes">Kubernetes</a>
+    <a class="nav-item" href="#cicd">CI/CD</a>
+    <a class="nav-item" href="#cloud">Cloud (AWS/GCP/Azure)</a>
+    <a class="nav-item" href="#iac">IaC &amp; Terraform</a>
+    <a class="nav-item" href="#resources">All Resources</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ROADMAP -->
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div class="section-info">
+      <div class="section-title">Your Learning Roadmap</div>
+      <div class="section-meta">
+        <span class="pill pill-level">Beginner → Job-Ready</span>
+        <span class="pill pill-time">3–5 Months</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Start here.</strong> DevOps is a practice, not a product. The goal is understanding how software gets built, tested, packaged, deployed, and scaled. Each phase builds on the last — don't skip foundations.</div>
+
+  <div class="roadmap">
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 1 — 2 Weeks</div>
+        <div class="rm-phase-title">Linux &amp; Networking Fundamentals</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Bash / CLI</span><span class="topic-tag">File system</span>
+          <span class="topic-tag">SSH</span><span class="topic-tag">Processes &amp; permissions</span>
+          <span class="topic-tag">TCP/IP basics</span><span class="topic-tag">DNS</span><span class="topic-tag">HTTP</span>
+        </div>
+        <div class="rm-note">Everything in DevOps lives on Linux servers. Comfort with the terminal is non-negotiable.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 2 — 2–3 Weeks</div>
+        <div class="rm-phase-title">Docker &amp; Containerisation</div>
+        <div class="rm-topics">
+          <span class="topic-tag">What containers are</span><span class="topic-tag">Dockerfile</span>
+          <span class="topic-tag">Images &amp; layers</span><span class="topic-tag">docker-compose</span>
+          <span class="topic-tag">Volumes &amp; networking</span><span class="topic-tag">Docker Hub</span>
+        </div>
+        <div class="rm-note">Build, run, and share containerised apps. This is the single most important skill in modern DevOps.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 3 — 3–4 Weeks</div>
+        <div class="rm-phase-title">Kubernetes (K8s)</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Pods &amp; Nodes</span><span class="topic-tag">Deployments</span>
+          <span class="topic-tag">Services &amp; Ingress</span><span class="topic-tag">ConfigMaps &amp; Secrets</span>
+          <span class="topic-tag">Helm charts</span><span class="topic-tag">kubectl</span>
+        </div>
+        <div class="rm-note">The industry-standard way to run containers at scale. Understand this and you're highly employable.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 4 — 2 Weeks</div>
+        <div class="rm-phase-title">CI/CD Pipelines</div>
+        <div class="rm-topics">
+          <span class="topic-tag">GitHub Actions</span><span class="topic-tag">GitLab CI</span>
+          <span class="topic-tag">Pipeline stages</span><span class="topic-tag">Automated testing</span>
+          <span class="topic-tag">Artefact registries</span><span class="topic-tag">Deployment strategies</span>
+        </div>
+        <div class="rm-note">Automate the journey from code commit to production deployment. The "CD" in CI/CD.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 5 — 3–4 Weeks</div>
+        <div class="rm-phase-title">Cloud Platform (Pick One: AWS / GCP / Azure)</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Compute (EC2/VMs)</span><span class="topic-tag">Storage (S3/Blob)</span>
+          <span class="topic-tag">Networking (VPC)</span><span class="topic-tag">IAM &amp; security</span>
+          <span class="topic-tag">Managed K8s (EKS/GKE/AKS)</span><span class="topic-tag">Serverless</span>
+        </div>
+        <div class="rm-note">AWS has the biggest market share. GCP is popular in ML/AI. Azure dominates enterprise. Start with one.</div>
+      </div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-left"><div class="rm-dot"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase-label">Phase 6 — 2–3 Weeks</div>
+        <div class="rm-phase-title">Infrastructure as Code &amp; Observability</div>
+        <div class="rm-topics">
+          <span class="topic-tag">Terraform</span><span class="topic-tag">Prometheus &amp; Grafana</span>
+          <span class="topic-tag">Logging (ELK)</span><span class="topic-tag">Alerting</span><span class="topic-tag">SLOs/SLAs</span>
+        </div>
+        <div class="rm-note">Define your entire infrastructure in code. Know how to monitor and debug running systems.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LINUX -->
+<div class="section" id="linux">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <div class="section-title">Linux &amp; Networking Basics</div>
+      <div class="section-meta">
+        <span class="pill pill-time">~2 Weeks</span>
+        <span class="pill pill-level">Foundation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🐧</span> Why Linux?</div>
+    <div class="concept-body">Virtually all cloud servers run Linux. When you SSH into a server, deploy a container, or write a CI job, you're using Linux. <strong>The command line is your primary interface to everything in DevOps.</strong> You don't need to memorise every command — you need to be comfortable navigating, reading files, managing processes, and googling what you don't know.</div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">📁</span> Essential CLI Commands</div>
+    <div class="concept-body">Master these and you're 80% of the way there for daily DevOps work:</div>
+    <div class="code-block">
+<span class="comment"># Navigation</span>
+<span class="cmd">ls -la</span>          <span class="comment"># list files with permissions</span>
+<span class="cmd">cd /var/log</span>     <span class="comment"># change directory</span>
+<span class="cmd">pwd</span>             <span class="comment"># where am I?</span>
+
+<span class="comment"># File operations</span>
+<span class="cmd">cat app.log</span>     <span class="comment"># print file contents</span>
+<span class="cmd">tail -f app.log</span> <span class="comment"># stream live log output</span>
+<span class="cmd">grep "ERROR" app.log</span>  <span class="comment"># search inside a file</span>
+<span class="cmd">chmod 755 script.sh</span>   <span class="comment"># set file permissions</span>
+
+<span class="comment"># Processes</span>
+<span class="cmd">ps aux</span>          <span class="comment"># list running processes</span>
+<span class="cmd">kill -9 1234</span>    <span class="comment"># force stop process by PID</span>
+<span class="cmd">top</span> / <span class="cmd">htop</span>     <span class="comment"># live resource monitor</span>
+
+<span class="comment"># Networking</span>
+<span class="cmd">curl https://api.example.com</span>  <span class="comment"># make HTTP requests</span>
+<span class="cmd">ssh user@192.168.1.10</span>         <span class="comment"># connect to remote server</span>
+<span class="cmd">netstat -tlnp</span>                  <span class="comment"># see open ports</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🌐</span> Networking You Must Know</div>
+    <div class="concept-body">
+      <strong>IP addresses:</strong> Every device on a network has one. Private ranges (192.168.x.x, 10.x.x.x) are internal; public IPs are internet-facing.<br><br>
+      <strong>DNS:</strong> Translates domain names (google.com) into IP addresses. When you deploy an app you'll configure DNS records to point your domain at your server.<br><br>
+      <strong>HTTP/HTTPS:</strong> The protocol web apps use. Understand request methods (GET, POST, PUT, DELETE), status codes (200 OK, 404 Not Found, 500 Server Error), and headers.<br><br>
+      <strong>Ports:</strong> Think of them as apartment numbers on an IP address. Port 80 = HTTP, 443 = HTTPS, 22 = SSH, 5432 = PostgreSQL. Firewalls control which ports are open.
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Practical tip:</strong> Install WSL2 (Windows) or use a free EC2/GCP instance to practice. Do the <em>OverTheWire: Bandit</em> wargame — it teaches Linux CLI through puzzles. It's free and excellent.</div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">The Linux Command Line (book)</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">William Shotts' comprehensive guide, available free online. Read chapters 1–10 for what you need.</div>
+      <a href="https://linuxcommand.org/tlcl.php" class="rc-link">linuxcommand.org →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">OverTheWire: Bandit</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Learn Linux CLI through a security wargame. Surprisingly the best way to drill commands into memory.</div>
+      <a href="https://overthewire.org/wargames/bandit/" class="rc-link">overthewire.org →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Networking for DevOps — TechWorld with Nana</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">YouTube crash course specifically on the networking concepts DevOps engineers need day-to-day.</div>
+      <a href="https://www.youtube.com/@TechWorldwithNana" class="rc-link">YouTube →</a>
+    </div>
+  </div>
+</div>
+
+<!-- DOCKER -->
+<div class="section" id="docker">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <div class="section-title">Docker &amp; Containerisation</div>
+      <div class="section-meta">
+        <span class="pill pill-time">2–3 Weeks</span>
+        <span class="pill pill-hot">🔥 Most Important Skill</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">📦</span> What is a Container?</div>
+    <div class="concept-body">
+      Before containers, you'd deploy code to a server and hit the classic problem: <em>"it works on my machine."</em> Containers solve this by packaging your app and <strong>all its dependencies</strong> (runtime, libraries, config) into a portable unit that runs identically everywhere.<br><br>
+      <strong>Container vs VM:</strong> A Virtual Machine emulates an entire computer including the OS kernel — heavyweight and slow to start. A container shares the host OS kernel and just isolates the process — lightweight, starts in milliseconds. Docker is the toolchain that builds and runs containers.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🏗️</span> How Docker Works</div>
+    <div class="concept-body">
+      <strong>Image:</strong> A read-only snapshot — your app + dependencies, frozen. Like a class in OOP.<br>
+      <strong>Container:</strong> A running instance of an image. Like an object instantiated from a class.<br>
+      <strong>Dockerfile:</strong> The recipe for building an image — a text file with instructions.<br>
+      <strong>Registry:</strong> A store for images. Docker Hub is the public one; AWS ECR, GCR are private.
+    </div>
+    <div class="code-block">
+<span class="comment"># A real Dockerfile for a Node.js app</span>
+<span class="key">FROM</span> <span class="val">node:20-alpine</span>        <span class="comment"># start from official Node image</span>
+
+<span class="key">WORKDIR</span> <span class="val">/app</span>                <span class="comment"># set working directory</span>
+
+<span class="key">COPY</span> <span class="val">package*.json ./</span>       <span class="comment"># copy dependency files first (layer caching)</span>
+<span class="key">RUN</span> <span class="cmd">npm ci --only=production</span>
+
+<span class="key">COPY</span> <span class="val">. .</span>                     <span class="comment"># copy app source code</span>
+
+<span class="key">EXPOSE</span> <span class="val">3000</span>                 <span class="comment"># document which port the app uses</span>
+
+<span class="key">CMD</span> <span class="val">["node", "server.js"]</span>   <span class="comment"># command to run when container starts</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">⚡</span> Core Docker Commands</div>
+    <div class="code-block">
+<span class="comment"># Build an image from a Dockerfile</span>
+<span class="cmd">docker build -t myapp:1.0 .</span>
+
+<span class="comment"># Run a container</span>
+<span class="cmd">docker run -p 3000:3000 --name my-app myapp:1.0</span>
+
+<span class="comment"># List running containers</span>
+<span class="cmd">docker ps</span>
+
+<span class="comment"># Shell into a running container (for debugging)</span>
+<span class="cmd">docker exec -it my-app sh</span>
+
+<span class="comment"># View logs</span>
+<span class="cmd">docker logs -f my-app</span>
+
+<span class="comment"># Push to Docker Hub</span>
+<span class="cmd">docker push myusername/myapp:1.0</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🎻</span> Docker Compose — Multi-Container Apps</div>
+    <div class="concept-body">Most real apps have multiple services: a web server, a database, a cache. Docker Compose lets you define and run them all with one command.</div>
+    <div class="code-block">
+<span class="comment"># docker-compose.yml</span>
+<span class="key">version:</span> <span class="val">'3.9'</span>
+<span class="key">services:</span>
+
+  <span class="key">web:</span>
+    <span class="key">build:</span> <span class="val">.</span>
+    <span class="key">ports:</span>
+      - <span class="val">"3000:3000"</span>
+    <span class="key">environment:</span>
+      - <span class="val">DATABASE_URL=postgres://db:5432/myapp</span>
+    <span class="key">depends_on:</span>
+      - <span class="val">db</span>
+
+  <span class="key">db:</span>
+    <span class="key">image:</span> <span class="val">postgres:16-alpine</span>
+    <span class="key">volumes:</span>
+      - <span class="val">pgdata:/var/lib/postgresql/data</span>
+    <span class="key">environment:</span>
+      - <span class="val">POSTGRES_PASSWORD=secret</span>
+
+<span class="key">volumes:</span>
+  <span class="key">pgdata:</span>   <span class="comment"># named volume persists data across restarts</span>
+    </div>
+    <div class="code-block">
+<span class="cmd">docker compose up -d</span>      <span class="comment"># start everything in background</span>
+<span class="cmd">docker compose down</span>       <span class="comment"># stop everything</span>
+<span class="cmd">docker compose logs -f web</span> <span class="comment"># tail one service's logs</span>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Key mental model:</strong> Treat containers as ephemeral (disposable). Never store important data inside a container — use volumes. Never SSH into a container to fix things manually — fix the Dockerfile instead. This discipline makes your infrastructure reproducible.</div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Docker's Official "Getting Started" Tutorial</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Hands-on tutorial that walks you through Docker fundamentals in-browser. The best starting point.</div>
+      <a href="https://docs.docker.com/get-started/" class="rc-link">docs.docker.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">TechWorld with Nana — Docker Crash Course</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">4-hour YouTube course by one of the best DevOps educators. Covers everything from basics to Compose.</div>
+      <a href="https://www.youtube.com/watch?v=3c-iBn73dDE" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Play with Docker</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Free browser-based Docker environment. No install needed — practice in a real Linux + Docker sandbox.</div>
+      <a href="https://labs.play-with-docker.com/" class="rc-link">labs.play-with-docker.com →</a>
+    </div>
+  </div>
+</div>
+
+<!-- KUBERNETES -->
+<div class="section" id="kubernetes">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-info">
+      <div class="section-title">Kubernetes (K8s)</div>
+      <div class="section-meta">
+        <span class="pill pill-time">3–4 Weeks</span>
+        <span class="pill pill-hot">🔥 Industry Standard</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">☸️</span> What is Kubernetes?</div>
+    <div class="concept-body">
+      Docker runs containers on one machine. But production apps need to run on <strong>many machines</strong>, need to restart if they crash, scale up under load, and roll out updates without downtime. Kubernetes (K8s) is the system that orchestrates all of this.<br><br>
+      Think of Kubernetes as an <strong>operating system for your cluster of servers.</strong> You tell it what you want ("I want 5 copies of this container running"), and it figures out how to make it happen and keeps it that way.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title"><span class="concept-icon">🖥️</span> Cluster Architecture</div>
+      <div class="concept-body">
+        <strong>Control Plane (Master):</strong> The brain — schedules workloads, stores cluster state, manages the API.<br><br>
+        <strong>Worker Nodes:</strong> The machines that actually run your containers.<br><br>
+        <strong>In practice:</strong> Managed K8s (EKS, GKE, AKS) hides the control plane — you just manage worker nodes.
+      </div>
+    </div>
+    <div class="concept">
+      <div class="concept-title"><span class="concept-icon">🧩</span> Core Objects</div>
+      <div class="concept-body">
+        <strong>Pod:</strong> The smallest unit — one or more containers sharing a network + storage.<br><br>
+        <strong>Deployment:</strong> Manages a set of identical Pods, handles rollouts and replicas.<br><br>
+        <strong>Service:</strong> A stable network endpoint that routes traffic to Pods.<br><br>
+        <strong>Ingress:</strong> HTTP(S) routing rules — maps URLs to Services.
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">📄</span> Kubernetes YAML — Declaring What You Want</div>
+    <div class="concept-body">Everything in K8s is declared in YAML files and applied to the cluster. This is called <strong>declarative configuration</strong> — you describe the desired state, K8s makes it real.</div>
+    <div class="code-block">
+<span class="comment"># deployment.yaml — run 3 replicas of our app</span>
+<span class="key">apiVersion:</span> <span class="val">apps/v1</span>
+<span class="key">kind:</span> <span class="val">Deployment</span>
+<span class="key">metadata:</span>
+  <span class="key">name:</span> <span class="val">myapp</span>
+<span class="key">spec:</span>
+  <span class="key">replicas:</span> <span class="val">3</span>
+  <span class="key">selector:</span>
+    <span class="key">matchLabels:</span>
+      <span class="key">app:</span> <span class="val">myapp</span>
+  <span class="key">template:</span>
+    <span class="key">metadata:</span>
+      <span class="key">labels:</span>
+        <span class="key">app:</span> <span class="val">myapp</span>
+    <span class="key">spec:</span>
+      <span class="key">containers:</span>
+        - <span class="key">name:</span> <span class="val">myapp</span>
+          <span class="key">image:</span> <span class="val">myusername/myapp:1.0</span>
+          <span class="key">ports:</span>
+            - <span class="key">containerPort:</span> <span class="val">3000</span>
+          <span class="key">resources:</span>
+            <span class="key">requests:</span>
+              <span class="key">memory:</span> <span class="val">"128Mi"</span>
+              <span class="key">cpu:</span> <span class="val">"250m"</span>
+            <span class="key">limits:</span>
+              <span class="key">memory:</span> <span class="val">"256Mi"</span>
+              <span class="key">cpu:</span> <span class="val">"500m"</span>
+    </div>
+    <div class="code-block">
+<span class="comment"># Apply and manage</span>
+<span class="cmd">kubectl apply -f deployment.yaml</span>
+<span class="cmd">kubectl get pods</span>
+<span class="cmd">kubectl describe pod myapp-xyz</span>
+<span class="cmd">kubectl logs myapp-xyz</span>
+<span class="cmd">kubectl scale deployment myapp --replicas=10</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🎡</span> Helm — Package Manager for K8s</div>
+    <div class="concept-body">Writing K8s YAML by hand for every app is repetitive. <strong>Helm</strong> is a package manager that lets you install pre-packaged K8s applications ("charts") and template your own. Install Nginx, PostgreSQL, Prometheus — all with one command.</div>
+    <div class="code-block">
+<span class="cmd">helm install my-postgres bitnami/postgresql</span>
+<span class="cmd">helm upgrade my-app ./my-chart --set image.tag=2.0</span>
+    </div>
+  </div>
+
+  <div class="warning-box"><strong>Common beginner mistake:</strong> Kubernetes is complex. Don't try to set up a cluster from scratch at first. Use <strong>minikube</strong> or <strong>kind</strong> locally, or use free managed clusters (GKE Autopilot has a free tier). Focus on understanding the concepts before worrying about cluster administration.</div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Kubernetes.io Interactive Tutorial</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Official K8s tutorials with a live cluster in the browser. The best starting point — no setup required.</div>
+      <a href="https://kubernetes.io/docs/tutorials/" class="rc-link">kubernetes.io →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">TechWorld with Nana — K8s Full Course</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">4-hour YouTube course. Widely regarded as the best free K8s intro available. Covers everything in this section.</div>
+      <a href="https://www.youtube.com/watch?v=X48VuDVv0do" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">KodeKloud — CKA Course</div><div class="rc-type paid">Paid ~£20/mo</div></div>
+      <div class="rc-desc">Hands-on labs for the Certified Kubernetes Administrator exam. Best structured course if you want certification.</div>
+      <a href="https://kodekloud.com/" class="rc-link">kodekloud.com →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CICD -->
+<div class="section" id="cicd">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-info">
+      <div class="section-title">CI/CD Pipelines</div>
+      <div class="section-meta">
+        <span class="pill pill-time">2 Weeks</span>
+        <span class="pill pill-level">High ROI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🔄</span> What CI/CD Solves</div>
+    <div class="concept-body">
+      <strong>Without CI/CD:</strong> Developer writes code → manually runs tests → manually builds Docker image → manually SSH into server → manually pulls image → manually restarts service. Error-prone and slow.<br><br>
+      <strong>With CI/CD:</strong> Developer pushes code → pipeline automatically runs tests, builds image, pushes to registry, deploys to Kubernetes. Done in minutes, with no manual steps.<br><br>
+      <strong>CI (Continuous Integration):</strong> Automatically test and build every code change.<br>
+      <strong>CD (Continuous Delivery/Deployment):</strong> Automatically ship tested code to production.
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">⚙️</span> GitHub Actions — The Go-To Tool</div>
+    <div class="concept-body">GitHub Actions is free for public repos and generous for private ones. Pipelines are defined in YAML files inside your repo — no separate server needed.</div>
+    <div class="code-block">
+<span class="comment"># .github/workflows/deploy.yml</span>
+<span class="key">name:</span> <span class="val">Build, Test and Deploy</span>
+
+<span class="key">on:</span>
+  <span class="key">push:</span>
+    <span class="key">branches:</span> [<span class="val">main</span>]
+
+<span class="key">jobs:</span>
+  <span class="key">build-and-deploy:</span>
+    <span class="key">runs-on:</span> <span class="val">ubuntu-latest</span>
+    <span class="key">steps:</span>
+      - <span class="key">uses:</span> <span class="val">actions/checkout@v4</span>
+
+      - <span class="key">name:</span> <span class="val">Run tests</span>
+        <span class="key">run:</span> <span class="val">npm test</span>
+
+      - <span class="key">name:</span> <span class="val">Build Docker image</span>
+        <span class="key">run:</span> <span class="val">docker build -t myapp:${{ github.sha }} .</span>
+
+      - <span class="key">name:</span> <span class="val">Push to registry</span>
+        <span class="key">run:</span> |
+          <span class="val">docker push myregistry/myapp:${{ github.sha }}</span>
+
+      - <span class="key">name:</span> <span class="val">Deploy to Kubernetes</span>
+        <span class="key">run:</span> |
+          <span class="val">kubectl set image deployment/myapp myapp=myregistry/myapp:${{ github.sha }}</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🚦</span> Deployment Strategies</div>
+    <div class="concept-body">
+      <strong>Rolling update (default in K8s):</strong> Gradually replace old pods with new ones. Zero downtime.<br><br>
+      <strong>Blue/Green:</strong> Run new version alongside old, switch traffic instantly. Easy rollback.<br><br>
+      <strong>Canary:</strong> Send 5% of traffic to new version, monitor, then roll out fully. Reduces risk of bad deployments.<br><br>
+      These strategies are how companies deploy dozens of times per day with no user impact.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">GitHub Actions Documentation</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Official docs are genuinely excellent. Start with "Quickstart" then "Building and testing" guides.</div>
+      <a href="https://docs.github.com/en/actions" class="rc-link">docs.github.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">DevOps with GitLab CI/CD — freeCodeCamp</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">5-hour YouTube course on building real pipelines with GitLab CI. Good alternative to GitHub Actions.</div>
+      <a href="https://www.youtube.com/watch?v=PGyhBwLyK2U" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Argo CD</div><div class="rc-type free">Free/OSS</div></div>
+      <div class="rc-desc">GitOps continuous delivery for K8s. Learn this after GitHub Actions — it's the next step in K8s-native CD.</div>
+      <a href="https://argo-cd.readthedocs.io/" class="rc-link">argo-cd.readthedocs.io →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CLOUD -->
+<div class="section" id="cloud">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-info">
+      <div class="section-title">Cloud Platforms</div>
+      <div class="section-meta">
+        <span class="pill pill-time">3–4 Weeks</span>
+        <span class="pill pill-hot">Pick One First</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">☁️</span> Which Cloud to Learn?</div>
+    <div class="concept-body">
+      <strong>AWS:</strong> Largest market share (~33%). Most job postings mention it. Best if you want maximum employability. Start here.<br><br>
+      <strong>GCP (Google Cloud):</strong> Strong in AI/ML workloads, data pipelines, and Kubernetes (they invented it). Great if you're combining this with the AI/ML track.<br><br>
+      <strong>Azure:</strong> Dominant in enterprises and companies already on Microsoft/Office 365. Best for corporate DevOps roles.<br><br>
+      The core concepts are the same across all three — compute, storage, networking, IAM, managed databases. Learn one properly and the others take weeks to pick up.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="concept">
+      <div class="concept-title"><span class="concept-icon">🔑</span> Essential AWS Services</div>
+      <div class="concept-body">
+        <strong>EC2</strong> — Virtual machines (servers)<br>
+        <strong>S3</strong> — Object storage (files, backups, static sites)<br>
+        <strong>VPC</strong> — Private network for your resources<br>
+        <strong>IAM</strong> — Users, roles, permissions<br>
+        <strong>EKS</strong> — Managed Kubernetes<br>
+        <strong>ECR</strong> — Private Docker registry<br>
+        <strong>RDS</strong> — Managed databases<br>
+        <strong>Lambda</strong> — Serverless functions<br>
+        <strong>CloudWatch</strong> — Logs and monitoring
+      </div>
+    </div>
+    <div class="concept">
+      <div class="concept-title"><span class="concept-icon">🛡️</span> IAM — The Most Important Service</div>
+      <div class="concept-body">
+        IAM (Identity and Access Management) controls <em>who</em> can do <em>what</em> in your cloud account. Getting this wrong causes security breaches.<br><br>
+        <strong>Principle of least privilege:</strong> Grant only the permissions actually needed — nothing more.<br><br>
+        <strong>Never</strong> use your root account for day-to-day work. Create IAM users and roles instead.<br><br>
+        <strong>Roles</strong> are assigned to EC2 instances, Lambda functions, K8s pods — so they can access AWS services without hardcoding credentials.
+      </div>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">AWS Free Tier</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">12 months of free tier resources including EC2, S3, RDS. The best way to learn AWS is to use it.</div>
+      <a href="https://aws.amazon.com/free/" class="rc-link">aws.amazon.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">AWS Cloud Practitioner — freeCodeCamp</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">13-hour YouTube course. Gets you exam-ready for AWS CCP certification — good first milestone.</div>
+      <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">A Cloud Guru / Pluralsight</div><div class="rc-type paid">Paid ~£25/mo</div></div>
+      <div class="rc-desc">Best structured cloud certification courses. Hands-on labs included. Worth it if you want AWS/CKA certs fast.</div>
+      <a href="https://acloudguru.com/" class="rc-link">acloudguru.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">GCP — Google's "Cloud Skills Boost"</div><div class="rc-type freemium">Free + Paid</div></div>
+      <div class="rc-desc">Google's official learning platform with hands-on labs in real GCP environments. Best for learning GCP.</div>
+      <a href="https://www.cloudskillsboost.google/" class="rc-link">cloudskillsboost.google →</a>
+    </div>
+  </div>
+</div>
+
+<!-- IAC -->
+<div class="section" id="iac">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-info">
+      <div class="section-title">Infrastructure as Code &amp; Observability</div>
+      <div class="section-meta">
+        <span class="pill pill-time">2–3 Weeks</span>
+        <span class="pill pill-level">Senior-Level Skill</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">🏛️</span> Terraform — Infrastructure as Code</div>
+    <div class="concept-body">Clicking through the AWS console to create servers is fine for learning, but in production you need <strong>reproducible, version-controlled infrastructure</strong>. Terraform lets you define your entire cloud setup in code.</div>
+    <div class="code-block">
+<span class="comment"># Create an S3 bucket with one file</span>
+<span class="key">resource</span> <span class="val">"aws_s3_bucket"</span> <span class="val">"my_bucket"</span> {
+  <span class="key">bucket</span> = <span class="val">"my-production-assets"</span>
+  <span class="key">tags</span> = {
+    <span class="key">Environment</span> = <span class="val">"production"</span>
+  }
+}
+
+<span class="comment"># Plan (preview) then apply</span>
+<span class="cmd">terraform plan</span>
+<span class="cmd">terraform apply</span>
+<span class="cmd">terraform destroy</span>   <span class="comment"># tear down everything</span>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title"><span class="concept-icon">📊</span> Observability — Prometheus &amp; Grafana</div>
+    <div class="concept-body">
+      You can't fix what you can't see. Observability is the practice of understanding your system's health through:<br><br>
+      <strong>Metrics (Prometheus):</strong> Numbers over time — CPU usage, request rate, error rate, latency.<br>
+      <strong>Logs (Loki/ELK):</strong> Text records of what happened and when.<br>
+      <strong>Traces (Jaeger/Tempo):</strong> The path a request took through multiple microservices.<br>
+      <strong>Grafana:</strong> The dashboard layer — visualises data from Prometheus, Loki, etc.<br><br>
+      In K8s, install the <strong>kube-prometheus-stack</strong> Helm chart and you get a full monitoring setup in minutes.
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">HashiCorp Terraform Tutorials</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Official interactive tutorials. "Get Started — AWS" track is the right place to begin.</div>
+      <a href="https://developer.hashicorp.com/terraform/tutorials" class="rc-link">developer.hashicorp.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Prometheus + Grafana — TechWorld with Nana</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">YouTube tutorial setting up monitoring for a K8s cluster. The most practical intro to the Prometheus stack.</div>
+      <a href="https://www.youtube.com/watch?v=QoDqxm7ybLc" class="rc-link">YouTube →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ALL RESOURCES -->
+<div class="section" id="resources">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-info">
+      <div class="section-title">Full Resource List</div>
+      <div class="section-meta"><span class="pill pill-level">Curated</span></div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Certifications worth getting (in order):</strong><br>
+    1. AWS Cloud Practitioner (CCP) — foundational, gets you in the door<br>
+    2. AWS Solutions Architect Associate (SAA-C03) — mid-level, highly respected<br>
+    3. Certified Kubernetes Administrator (CKA) — signals strong K8s skills<br>
+    4. HashiCorp Terraform Associate — increasingly demanded
+  </div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">roadmap.sh/devops</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">The community-maintained DevOps roadmap. Visual, comprehensive, links to resources at each node.</div>
+      <a href="https://roadmap.sh/devops" class="rc-link">roadmap.sh →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">DevOps Toolkit (Viktor Farcic)</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Deep-dive YouTube channel on K8s, GitOps, Argo, Crossplane. For when you're past the basics.</div>
+      <a href="https://www.youtube.com/@DevOpsToolkit" class="rc-link">YouTube →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">KodeKloud</div><div class="rc-type paid">Paid ~£20/mo</div></div>
+      <div class="rc-desc">Best platform for hands-on DevOps labs. Covers K8s, Docker, Terraform, Ansible. Worth every penny.</div>
+      <a href="https://kodekloud.com/" class="rc-link">kodekloud.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">The DevOps Handbook</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">The canonical book on DevOps culture and practices. Not hands-on — but gives essential strategic context.</div>
+      <a href="https://www.amazon.co.uk/DevOps-Handbook-World-Class-Reliability-Organizations/dp/1942788002" class="rc-link">Amazon UK →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Kubernetes Up &amp; Running (O'Reilly)</div><div class="rc-type paid">Book</div></div>
+      <div class="rc-desc">The definitive K8s book. Great for deeper understanding after completing video courses.</div>
+      <a href="https://www.oreilly.com/library/view/kubernetes-up-and/9781098110192/" class="rc-link">O'Reilly →</a>
+    </div>
+    <div class="resource-card">
+      <div class="rc-top"><div class="rc-name">Killercoda — K8s Practice Labs</div><div class="rc-type free">Free</div></div>
+      <div class="rc-desc">Browser-based K8s scenarios for CKA exam prep. Completely free, no local setup required.</div>
+      <a href="https://killercoda.com/" class="rc-link">killercoda.com →</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// Simple scroll spy for nav
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navItems.forEach(n => {
+    n.classList.toggle('active', n.getAttribute('href') === '#'+current);
+  });
+});
+</script>
+</body>
+</html>
